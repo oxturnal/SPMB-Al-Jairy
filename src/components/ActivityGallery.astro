@@ -17,7 +17,7 @@ import { galleryBottomRow, galleryTopRow } from '../data/spmb';
               data-motion-index={idx}
               class="h-[260px] overflow-hidden rounded-[6px] bg-[#e9e9e9] md:h-full"
             >
-              <img src={item.src} alt={item.alt} class={item.imgClass} loading="lazy" />
+              <img src={item.src} alt={item.alt} class={item.imgClass} loading="lazy" decoding="async" />
             </div>
           ))
         }
@@ -31,7 +31,7 @@ import { galleryBottomRow, galleryTopRow } from '../data/spmb';
               data-motion-index={idx + 3}
               class={`h-[260px] overflow-hidden rounded-[6px] bg-[#e9e9e9] md:h-full ${idx === 2 ? 'md:col-span-2' : ''}`}
             >
-              <img src={item.src} alt={item.alt} class={item.imgClass} loading="lazy" />
+              <img src={item.src} alt={item.alt} class={item.imgClass} loading="lazy" decoding="async" />
             </div>
           ))
         }

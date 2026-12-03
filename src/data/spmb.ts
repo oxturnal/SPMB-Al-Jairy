@@ -97,28 +97,28 @@ export const programLevels: ProgramLevelItem[] = [
     title: 'Kelompok Bermain',
     description:
       'Menghadirkan pengalaman belajar sambil bermain yang aman dan ceria. Fokus pada stimulasi motorik, kemandirian awal, serta pembiasaan doa dan adab Islami sejak dini.',
-    image: '/assets/program-kb.png',
+    image: '/assets/program-kb.webp',
     pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
   },
   {
     title: 'TK A',
     description:
       'Mengasah rasa ingin tahu, kreativitas, dan kemampuan bersosialisasi anak. Pembelajaran memadukan pengenalan dasar literasi-numerasi dengan hafalan surat pendek serta akhlak mulia.',
-    image: '/assets/program-tka.png',
+    image: '/assets/program-tka.webp',
     pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
   },
   {
     title: 'TK B',
     description:
       'Mematangkan kesiapan akademik, kemandirian, dan kepercayaan diri sebelum masuk sekolah dasar. Anak dibimbing menguasai calistung dasar, bacaan Al-Qur’an, serta pembiasaan ibadah harian.',
-    image: '/assets/program-tkb.png',
+    image: '/assets/program-tkb.webp',
     pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
   },
   {
     title: 'MI',
     description:
       'Pendidikan dasar yang memadukan kurikulum umum dan nilai keislaman secara seimbang. Berfokus pada penguasaan baca tulis Al-Qur’an, fondasi akademik kuat, serta karakter disiplin dan santun.',
-    image: '/assets/program-mi.png',
+    image: '/assets/program-mi.webp',
     imageClass: 'object-cover object-center',
     pdfUrl: 'https://drive.google.com/file/d/1VIS85DMv5nN6s12tlLtIzwkkA-ZvWUUB/view?usp=sharing',
   },
@@ -126,19 +126,19 @@ export const programLevels: ProgramLevelItem[] = [
 
 export const galleryTopRow: GalleryItem[] = [
   {
-    src: '/assets/gallery-top-1.png',
+    src: '/assets/gallery-top-1.webp',
     alt: 'Aktivitas belajar siswa Al-Jairy 1',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
-    src: '/assets/gallery-top-2.png',
+    src: '/assets/gallery-top-2.webp',
     alt: 'Aktivitas belajar siswa Al-Jairy 2',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
-    src: '/assets/gallery-top-3.png',
+    src: '/assets/gallery-top-3.webp',
     alt: 'Kegiatan ekstrakurikuler tari siswa Al-Jairy',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
@@ -147,19 +147,19 @@ export const galleryTopRow: GalleryItem[] = [
 
 export const galleryBottomRow: GalleryItem[] = [
   {
-    src: '/assets/gallery-bottom-1.png',
+    src: '/assets/gallery-bottom-1.webp',
     alt: 'Aktivitas siswa Al-Jairy 4',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
-    src: '/assets/gallery-bottom-2.png',
+    src: '/assets/gallery-bottom-2.webp',
     alt: 'Aktivitas siswa Al-Jairy 5',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
-    src: '/assets/gallery-bottom-3.png',
+    src: '/assets/gallery-bottom-3.webp',
     alt: 'Kebersamaan siswa Al-Jairy',
     wrapperClass: 'md:w-[640px] md:shrink-0',
     imgClass: 'h-full w-full object-cover',

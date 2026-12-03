@@ -11,7 +11,7 @@ export function initAnimations() {
 
   // 1. Lenis Smooth Scroll + sinkronisasi ke GSAP ScrollTrigger
   const lenis = new Lenis({
-    duration: 1.15,
+    duration: 0.9,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
@@ -49,6 +49,7 @@ export function initAnimations() {
       duration: 0.75,
       stagger: 0.14,
       ease: 'power3.out',
+      force3D: true,
       clearProps: 'transform,opacity',
     });
   }
@@ -64,6 +65,7 @@ export function initAnimations() {
       duration: 0.7,
       stagger: 0.1,
       ease: 'power3.out',
+      force3D: true,
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: group,
@@ -112,5 +114,7 @@ export function initAnimations() {
       };
     });
   });
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
