@@ -11,15 +11,15 @@ import { admissionPaths } from '../data/spmb';
       SPMB Al-Jairy memiliki tiga jalur penerimaan: Reguler untuk masyarakat umum, Afirmasi bagi keluarga prasejahtera, pemegang KJP/KIP, serta anak yatim/piatu, khususnya warga RW 01, RW 02, dan RW 011 Kelurahan Rawa Buaya, serta Internal bagi putra-putri guru, pegawai, pengurus komite, pengurus yayasan, dan saudara kandung siswa aktif Al-Jairy. Setiap jalur memiliki ketentuan persyaratan, verifikasi, dan pembiayaan tersendiri sesuai kebijakan yayasan.
     </p>
 
-    <div class="mx-auto mt-5 grid max-w-[1075px] grid-cols-1 gap-6 md:grid-cols-3 lg:gap-20">
+    <div class="mx-auto mt-5 grid max-w-[1075px] grid-cols-1 gap-4 md:grid-cols-3 md:gap-6 lg:gap-20">
       {
         admissionPaths.map((path, idx) => (
           <article
             data-motion-card
             data-motion-index={idx}
-            class="flex h-[200px] flex-col items-center justify-center gap-3 rounded-[12px] border border-black/15 bg-white p-4 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.15)] transition-colors hover:border-[#00a39d]/50"
+            class="flex h-[134px] flex-col items-center justify-center gap-3 rounded-[12px] border border-black/15 bg-white p-4 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.15)] transition-colors hover:border-[#00a39d]/50 md:h-[200px]"
           >
-            <img src={path.icon} alt="" class="h-[60px] w-[60px]" width="60" height="60" />
+            <img src={path.icon} alt="" class="h-[52px] w-[52px] md:h-[60px] md:w-[60px]" width="60" height="60" />
             <h3 class="text-center text-[20px] font-semibold leading-[30px] text-black">
               {path.title}
             </h3>

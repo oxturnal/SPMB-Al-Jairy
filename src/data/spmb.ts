@@ -279,8 +279,8 @@ export const feePackages: FeePackage[] = [
     ],
   },
   {
-    id: 'kb',
-    title: 'Paket biaya KB — 8 kategori',
+    id: 'TK B',
+    title: 'Paket biaya TK B — 8 kategori',
     rows: [
       {
         kategori: 'Reguler · Early Bird',

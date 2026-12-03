@@ -11,19 +11,22 @@ import { registrationCalendar, registrationSteps } from '../data/spmb';
       Calon murid pendaftar akan melalui 8 langkah pendaftaran yang akan diadakan dalam 5 periode
     </p>
 
-    <!-- 8-Step Horizontal Stepper (Desktop) / 2x4 Grid (Mobile) -->
-    <div class="relative mx-auto mt-8 grid grid-cols-2 gap-y-6 gap-x-4 sm:grid-cols-4 lg:mt-10 lg:grid-cols-8 lg:gap-4 lg:py-6">
+    <!-- 8-Step Horizontal Stepper (Desktop) / 1-Column Cards (Mobile) -->
+    <div class="relative mx-auto mt-8 grid grid-cols-1 gap-3 lg:mt-10 lg:grid-cols-8 lg:gap-4 lg:py-6">
       <div
         class="pointer-events-none absolute top-[35px] right-[6%] left-[6%] hidden h-[4px] bg-[#00a39d] lg:block"
         aria-hidden="true"
       ></div>
       {
         registrationSteps.map((item) => (
-          <div data-gsap-item class="relative z-10 flex flex-col items-center gap-1.5 text-center">
-            <span class="flex h-[27px] w-[27px] items-center justify-center rounded-full bg-[#00a39d] font-source text-[20px] font-medium leading-[22.5px] text-white lg:text-[24px]">
+          <div
+            data-gsap-item
+            class="relative z-10 flex flex-col items-center justify-center gap-2 rounded-[12px] border border-black/15 bg-white px-4 py-4 text-center shadow-[0px_4px_4px_0px_rgba(0,0,0,0.15)] lg:gap-1.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+          >
+            <span class="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#00a39d] font-source text-[22px] font-medium leading-none text-white lg:h-[27px] lg:w-[27px] lg:text-[24px] lg:leading-[22.5px]">
               {item.step}
             </span>
-            <span class="font-source text-[16px] font-medium leading-[22.5px] text-black sm:text-[18px] xl:text-[24px] whitespace-nowrap">
+            <span class="font-source text-[16px] font-semibold leading-[22.5px] text-black lg:font-medium xl:text-[24px] whitespace-nowrap">
               {item.label}
             </span>
           </div>
@@ -31,8 +34,39 @@ import { registrationCalendar, registrationSteps } from '../data/spmb';
       }
     </div>
 
-    <!-- 5-Period Calendar Table -->
-    <div data-gsap-item class="mt-8 overflow-x-auto">
+    <!-- 5-Period Calendar Cards (Mobile) -->
+    <div data-gsap-item class="mt-8 flex flex-col gap-5 md:hidden">
+      {
+        registrationCalendar.map((row) => (
+          <div class="relative pt-3">
+            <span class="absolute top-0 left-0 z-10 inline-flex items-center rounded-full bg-[#00a39d] px-4 py-1 text-[14px] font-semibold leading-[20px] text-white">
+              {row.tahap}
+            </span>
+            <div class="flex flex-col gap-1.5 rounded-[14px] border-2 border-[#00a39d] bg-white px-4 pt-6 pb-4 text-[14px] leading-[22px] text-black">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-normal">Periode Pendaftaran</span>
+                <span class="text-right font-semibold">{row.periode}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-normal">Seleksi</span>
+                <span class="text-right font-semibold">{row.seleksi}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-normal">Pengumuman Hasil</span>
+                <span class="text-right font-semibold">{row.pengumuman}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-normal">Batas Akhir Laporan</span>
+                <span class="text-right font-semibold">{row.laporDiri}</span>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- 5-Period Calendar Table (Desktop) -->
+    <div data-gsap-item class="mt-8 hidden overflow-x-auto md:block">
       <table class="w-full min-w-[760px] border-separate border-spacing-0 overflow-hidden rounded-[15px] border border-[#00a39d] text-center">
         <thead>
           <tr class="bg-[#00a39d] text-white">

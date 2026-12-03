@@ -3,66 +3,71 @@ import { siteConfig } from '../data/spmb';
 ---
 
 <footer class="w-full bg-[#00a39d] text-white" data-gsap-group>
-  <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 border-b border-white/55 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4 md:px-20">
-    <!-- Alamat -->
-    <div data-gsap-item class="flex flex-col items-start gap-4 lg:max-w-[309px]">
-      <h2 class="font-poppins text-[20px] font-bold leading-[30px]">
-        {siteConfig.schoolFullName}
-      </h2>
-      <div class="font-poppins text-[16px] font-normal leading-[25px] tracking-[0.32px]">
-        {siteConfig.addressLines.map((line) => <p>{line}</p>)}
+  <!-- Mobile Footer Layout -->
+  <div class="flex flex-col gap-7 px-5 pt-8 pb-6 md:hidden">
+    <!-- Row 1: Logo & Alamat -->
+    <div data-gsap-item class="grid grid-cols-2 items-center gap-4">
+      <div class="flex items-center justify-center">
+        <img
+          src="/assets/logo-al-jairy-white.svg"
+          alt="Logo Al-Jairy"
+          class="h-auto w-[96px]"
+          width="96"
+          height="86"
+        />
       </div>
-      <a
-        href={siteConfig.mapsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 py-2 text-[14px] font-semibold leading-[20px] text-white transition hover:underline"
-      >
-        <span>Lihat alamat di peta</span>
-        <img src="/assets/icon-chevron-right-white.svg" alt="" class="h-6 w-6" width="24" height="24" />
-      </a>
-    </div>
 
-    <!-- Jam Operasional -->
-    <div data-gsap-item class="flex flex-col items-start gap-4">
-      <h2 class="text-[20px] font-semibold leading-[30px]">Jam Operasional</h2>
-      <div class="flex flex-col gap-4 font-poppins text-[14px] tracking-[0.28px]">
-        <div class="flex items-center gap-4">
-          <span class="w-[113px]">Senin - Jumat</span>
-          <span class="text-[16px]">•</span>
-          <span>07:00 - 16:00</span>
+      <div class="flex flex-col items-start gap-2">
+        <h2 class="font-poppins text-[14px] font-bold leading-[20px]">
+          {siteConfig.schoolFullName}
+        </h2>
+        <div class="font-poppins text-[11px] font-normal leading-[17px]">
+          {siteConfig.addressLines.map((line) => <p>{line}</p>)}
         </div>
-        <div class="flex items-center gap-4">
-          <span class="w-[113px]">Sabtu - Minggu</span>
-          <span class="text-[16px]">•</span>
-          <span>Libur</span>
-        </div>
+        <a
+          href={siteConfig.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 pt-1 text-[11px] font-semibold leading-[16px] text-white transition hover:underline"
+        >
+          <span>Lihat alamat di peta</span>
+          <img src="/assets/icon-chevron-right-white.svg" alt="" class="h-4 w-4" width="16" height="16" />
+        </a>
       </div>
     </div>
 
-    <!-- Informasi & Konsultasi -->
-    <div data-gsap-item class="flex flex-col items-start gap-4">
-      <h2 class="text-[20px] font-semibold leading-[30px]">Informasi &amp; Konsultasi</h2>
-      <div class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px]">
-        <img src="/assets/icon-phone.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
-        <div>
-          <p>KB/TK: {siteConfig.contacts.kbtk}</p>
-          <p>MI: {siteConfig.contacts.mi}</p>
+    <!-- Row 2: Jam Operasional & Informasi Konsultasi -->
+    <div data-gsap-item class="grid grid-cols-2 items-start gap-4">
+      <div class="flex flex-col items-start gap-2.5">
+        <h2 class="text-[13px] font-semibold leading-[20px]">Jam Operasional</h2>
+        <div class="flex flex-col gap-2 font-poppins text-[10.5px] leading-[18px] whitespace-nowrap">
+          <p>Senin - Jumat • 07:00 - 16:00</p>
+          <p>Sabtu - Minggu • Libur</p>
         </div>
       </div>
-      <a
-        href={`mailto:${siteConfig.email}`}
-        class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px] transition hover:underline"
-      >
-        <img src="/assets/icon-email.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
-        <span>{siteConfig.email}</span>
-      </a>
+
+      <div class="flex flex-col items-start gap-2.5">
+        <h2 class="text-[13px] font-semibold leading-[20px]">Informasi &amp; Konsultasi</h2>
+        <div class="flex items-center gap-2 font-poppins text-[10.5px] leading-[17px]">
+          <img src="/assets/icon-phone.svg" alt="" class="h-4 w-4 shrink-0" width="16" height="16" />
+          <div>
+            <p>KB/TK: {siteConfig.contacts.kbtk}</p>
+            <p>MI: {siteConfig.contacts.mi}</p>
+          </div>
+        </div>
+        <a
+          href={`mailto:${siteConfig.email}`}
+          class="flex items-center gap-2 font-poppins text-[10.5px] leading-[17px] whitespace-nowrap transition hover:underline"
+        >
+          <img src="/assets/icon-email.svg" alt="" class="h-4 w-4 shrink-0" width="16" height="16" />
+          <span>{siteConfig.email}</span>
+        </a>
+      </div>
     </div>
 
-    <!-- Sosial Media -->
-    <div data-gsap-item class="flex flex-col items-start gap-4">
-      <h2 class="text-[20px] font-semibold leading-[30px]">Sosial Media</h2>
-      <div class="flex items-center gap-3">
+    <!-- Row 3: Social Media & Copyright -->
+    <div data-gsap-item class="mt-4 flex flex-col items-center gap-3">
+      <div class="flex items-center justify-center gap-9">
         <a
           href={siteConfig.instagramUrl}
           target="_blank"
@@ -70,10 +75,10 @@ import { siteConfig } from '../data/spmb';
           aria-label="Instagram Al-Jairy"
           class="transition hover:opacity-80"
         >
-          <img src="/assets/icon-social-ig.svg" alt="Instagram" class="h-6 w-6" width="24" height="24" />
+          <img src="/assets/icon-social-ig.svg" alt="Instagram" class="h-5 w-5" width="20" height="20" />
         </a>
         <span aria-label="Facebook Al-Jairy" class="opacity-90">
-          <img src="/assets/icon-social-fb.svg" alt="Facebook" class="h-6 w-6" width="24" height="24" />
+          <img src="/assets/icon-social-fb.svg" alt="Facebook" class="h-5 w-5" width="20" height="20" />
         </span>
         <a
           href={siteConfig.tiktokUrl}
@@ -82,7 +87,7 @@ import { siteConfig } from '../data/spmb';
           aria-label="TikTok Al-Jairy"
           class="transition hover:opacity-80"
         >
-          <img src="/assets/icon-social-tiktok.svg" alt="TikTok" class="h-6 w-6" width="24" height="24" />
+          <img src="/assets/icon-social-tiktok.svg" alt="TikTok" class="h-5 w-5" width="20" height="20" />
         </a>
         <a
           href={siteConfig.youtubeUrl}
@@ -91,13 +96,114 @@ import { siteConfig } from '../data/spmb';
           aria-label="YouTube Al-Jairy"
           class="transition hover:opacity-80"
         >
-          <img src="/assets/icon-social-youtube.svg" alt="YouTube" class="h-6 w-6" width="24" height="24" />
+          <img src="/assets/icon-social-youtube.svg" alt="YouTube" class="h-5 w-5" width="20" height="20" />
         </a>
       </div>
+
+      <p class="text-center text-[11px] font-normal leading-[18px] text-white/95">
+        {siteConfig.copyright}
+      </p>
     </div>
   </div>
 
-  <div class="flex h-[44px] items-center justify-center text-center text-[12px] font-normal leading-[20px] text-white">
-    {siteConfig.copyright}
+  <!-- Desktop Footer Layout -->
+  <div class="hidden md:block">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 border-b border-white/55 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4 md:px-20">
+      <!-- Alamat -->
+      <div data-gsap-item class="flex flex-col items-start gap-4 lg:max-w-[309px]">
+        <h2 class="font-poppins text-[20px] font-bold leading-[30px]">
+          {siteConfig.schoolFullName}
+        </h2>
+        <div class="font-poppins text-[16px] font-normal leading-[25px] tracking-[0.32px]">
+          {siteConfig.addressLines.map((line) => <p>{line}</p>)}
+        </div>
+        <a
+          href={siteConfig.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 py-2 text-[14px] font-semibold leading-[20px] text-white transition hover:underline"
+        >
+          <span>Lihat alamat di peta</span>
+          <img src="/assets/icon-chevron-right-white.svg" alt="" class="h-6 w-6" width="24" height="24" />
+        </a>
+      </div>
+
+      <!-- Jam Operasional -->
+      <div data-gsap-item class="flex flex-col items-start gap-4">
+        <h2 class="text-[20px] font-semibold leading-[30px]">Jam Operasional</h2>
+        <div class="flex flex-col gap-4 font-poppins text-[14px] tracking-[0.28px]">
+          <div class="flex items-center gap-4">
+            <span class="w-[113px]">Senin - Jumat</span>
+            <span class="text-[16px]">•</span>
+            <span>07:00 - 16:00</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="w-[113px]">Sabtu - Minggu</span>
+            <span class="text-[16px]">•</span>
+            <span>Libur</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Informasi & Konsultasi -->
+      <div data-gsap-item class="flex flex-col items-start gap-4">
+        <h2 class="text-[20px] font-semibold leading-[30px]">Informasi &amp; Konsultasi</h2>
+        <div class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px]">
+          <img src="/assets/icon-phone.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
+          <div>
+            <p>KB/TK: {siteConfig.contacts.kbtk}</p>
+            <p>MI: {siteConfig.contacts.mi}</p>
+          </div>
+        </div>
+        <a
+          href={`mailto:${siteConfig.email}`}
+          class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px] transition hover:underline"
+        >
+          <img src="/assets/icon-email.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
+          <span>{siteConfig.email}</span>
+        </a>
+      </div>
+
+      <!-- Sosial Media -->
+      <div data-gsap-item class="flex flex-col items-start gap-4">
+        <h2 class="text-[20px] font-semibold leading-[30px]">Sosial Media</h2>
+        <div class="flex items-center gap-3">
+          <a
+            href={siteConfig.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram Al-Jairy"
+            class="transition hover:opacity-80"
+          >
+            <img src="/assets/icon-social-ig.svg" alt="Instagram" class="h-6 w-6" width="24" height="24" />
+          </a>
+          <span aria-label="Facebook Al-Jairy" class="opacity-90">
+            <img src="/assets/icon-social-fb.svg" alt="Facebook" class="h-6 w-6" width="24" height="24" />
+          </span>
+          <a
+            href={siteConfig.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok Al-Jairy"
+            class="transition hover:opacity-80"
+          >
+            <img src="/assets/icon-social-tiktok.svg" alt="TikTok" class="h-6 w-6" width="24" height="24" />
+          </a>
+          <a
+            href={siteConfig.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube Al-Jairy"
+            class="transition hover:opacity-80"
+          >
+            <img src="/assets/icon-social-youtube.svg" alt="YouTube" class="h-6 w-6" width="24" height="24" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex h-[44px] items-center justify-center text-center text-[12px] font-normal leading-[20px] text-white">
+      {siteConfig.copyright}
+    </div>
   </div>
 </footer>

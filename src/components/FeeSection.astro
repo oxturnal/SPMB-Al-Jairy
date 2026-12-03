@@ -16,7 +16,7 @@ import { feePackages } from '../data/spmb';
         type="button"
         id="fee-prev-btn"
         aria-label="Lihat paket biaya sebelumnya"
-        class="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-slate-100"
+        class="hidden h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-slate-100 md:flex"
       >
         <img src="/assets/icon-arrow-back.svg" alt="" class="h-6 w-6" width="24" height="24" />
       </button>
@@ -32,13 +32,13 @@ import { feePackages } from '../data/spmb';
                 <h3 class="text-[20px] font-bold leading-[30px] text-[#00a39d] md:text-[24px]">
                   {pkg.title}
                 </h3>
-                <div class="flex items-center gap-2">
+                <div class="flex shrink-0 items-center gap-2">
                   {feePackages.map((tab, tabIdx) => (
                     <button
                       type="button"
                       data-fee-tab={tabIdx}
                       class:list={[
-                        'cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition',
+                        'shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition',
                         tabIdx === idx
                           ? 'bg-[#00a39d] text-white'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
@@ -50,7 +50,61 @@ import { feePackages } from '../data/spmb';
                 </div>
               </div>
 
-              <div class="overflow-x-auto rounded-[8px] border border-[#cbd5e1]">
+              <!-- Mobile Teal Accordion Bars -->
+              <div class="flex flex-col gap-2.5 md:hidden">
+                {pkg.rows.map((row) => (
+                  <details class="group overflow-hidden rounded-[8px]">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-[8px] bg-[#00a39d] px-4 py-3.5 text-white transition group-open:rounded-b-none">
+                      <span class="text-[14px] font-medium leading-[20px]">
+                        {row.kategori.replace(' · ', ' - ')}
+                      </span>
+                      <span class="flex shrink-0 items-center gap-1.5 text-[14px] font-bold leading-[20px]">
+                        <span>Rp.{row.total}</span>
+                        <img
+                          src="/assets/icon-chevron-right-white.svg"
+                          alt=""
+                          class="h-5 w-5 transition-transform duration-200 group-open:rotate-90"
+                          width="20"
+                          height="20"
+                        />
+                      </span>
+                    </summary>
+                    <div class="flex flex-col gap-1.5 rounded-b-[8px] border-x border-b border-[#00a39d] bg-white px-4 py-3 font-roboto text-[13px] text-[#1e293b]">
+                      <div class="flex items-center justify-between">
+                        <span>Form/Tes</span>
+                        <span class="font-medium">Rp.{row.formTes}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span>DSPP</span>
+                        <span class="font-medium">Rp.{row.dspp}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span>IPP</span>
+                        <span class="font-medium">Rp.{row.ipp}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span>Seragam</span>
+                        <span class="font-medium">Rp.{row.seragam}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span>Buku</span>
+                        <span class="font-medium">Rp.{row.buku}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span>Kegiatan</span>
+                        <span class="font-medium">Rp.{row.kegiatan}</span>
+                      </div>
+                      <div class="mt-1 flex items-center justify-between border-t border-slate-200 pt-1.5 font-bold text-[#00a39d]">
+                        <span>TOTAL</span>
+                        <span>Rp.{row.total}</span>
+                      </div>
+                    </div>
+                  </details>
+                ))}
+              </div>
+
+              <!-- Desktop 8-Column Fee Table -->
+              <div class="hidden overflow-x-auto rounded-[8px] border border-[#cbd5e1] md:block">
                 <table class="w-full min-w-[820px] border-collapse font-roboto text-[14px] leading-[20px]">
                   <thead>
                     <tr class="bg-[#00a39d] font-bold text-white">
@@ -95,13 +149,13 @@ import { feePackages } from '../data/spmb';
         type="button"
         id="fee-next-btn"
         aria-label="Lihat paket biaya berikutnya"
-        class="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-slate-100"
+        class="hidden h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-slate-100 md:flex"
       >
         <img src="/assets/icon-arrow-back.svg" alt="" class="h-6 w-6 rotate-180" width="24" height="24" />
       </button>
     </div>
 
-    <div data-gsap-item class="mt-5 text-center font-source text-[15px] font-medium leading-[22.5px] text-[#ff7e7e]">
+    <div data-gsap-item class="mt-5 text-center font-source text-[12px] font-medium leading-[18px] text-[#ff7e7e] sm:text-[15px] sm:leading-[22.5px]">
       <p>*IPP dibayarkan setiap bulan, IPP yang tercantum pada total hanya IPP bulan Juli 2027.</p>
       <p>*Skema pembayaran yang disediakan yaitu lunas/cicilan 3x/cicilan 6x/cicilan 10x</p>
     </div>

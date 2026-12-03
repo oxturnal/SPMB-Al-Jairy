@@ -3,11 +3,11 @@ import { siteConfig } from '../data/spmb';
 ---
 
 <section class="relative w-full overflow-hidden bg-white">
-  <div class="relative w-full md:aspect-[1440/600]">
+  <div class="relative w-full aspect-[1440/600]">
     <img
       src="/assets/hero-banner.webp"
       alt="SPMB Al-Jairy Islamic School 2026/2027"
-      class="block w-full aspect-[1440/600] object-cover md:h-full"
+      class="block h-full w-full object-cover"
       width="1440"
       height="600"
       fetchpriority="high"
@@ -15,25 +15,25 @@ import { siteConfig } from '../data/spmb';
     />
 
     <!-- Bottom overlay actions: SocialMediaPill (center) & BtnHeroCTA (right) -->
-    <div class="flex flex-col items-center gap-3 bg-white px-4 py-4 md:pointer-events-none md:absolute md:inset-0 md:block md:bg-transparent md:p-0">
+    <div class="pointer-events-none absolute inset-0">
       <div
         data-hero-item
-        class="pointer-events-auto flex items-center justify-center gap-3 rounded-[9.375px] border-[1.125px] border-[#00a39d] bg-white px-4 py-1.5 shadow-sm md:absolute md:bottom-[7.5%] md:left-1/2 md:h-[6.375%] md:w-[25.31%] md:min-w-[215px] md:-translate-x-1/2 md:gap-[4%] md:px-[2%] md:py-0"
+        class="pointer-events-auto absolute bottom-[7.5%] left-1/2 flex h-[7.2%] w-[26.5%] -translate-x-1/2 items-center justify-center gap-[3%] rounded-[0.65vw] border-[0.08vw] border-[#00a39d] bg-white px-[1.2%] shadow-sm md:h-[6.375%] md:w-[25.31%] md:rounded-[9.375px] md:border-[1.125px] md:px-[2%]"
       >
         <a
           href={siteConfig.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-1.5 transition hover:opacity-80 lg:gap-2.5"
+          class="flex items-center gap-[0.5vw] transition hover:opacity-80 lg:gap-2.5"
         >
           <img
             src="/assets/icon-instagram-teal.svg"
             alt="Instagram"
-            class="h-5 w-5 md:h-[clamp(16px,1.875vw,27px)] md:w-[clamp(16px,1.875vw,27px)]"
+            class="h-[1.9vw] w-[1.9vw] max-h-[27px] max-w-[27px]"
             width="27"
             height="27"
           />
-          <span class="font-source text-[13px] font-bold leading-[1.5] text-[#00a39d] whitespace-nowrap md:text-[clamp(11px,1.04vw,16px)]">
+          <span class="font-source text-[1.05vw] font-bold leading-none text-[#00a39d] whitespace-nowrap lg:text-[15px]">
             aljairy.official
           </span>
         </a>
@@ -41,16 +41,16 @@ import { siteConfig } from '../data/spmb';
           href={siteConfig.tiktokUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-1.5 transition hover:opacity-80 lg:gap-2.5"
+          class="flex items-center gap-[0.5vw] transition hover:opacity-80 lg:gap-2.5"
         >
           <img
             src="/assets/icon-tiktok-teal.svg"
             alt="TikTok"
-            class="h-5 w-5 md:h-[clamp(16px,1.875vw,27px)] md:w-[clamp(16px,1.875vw,27px)]"
+            class="h-[1.9vw] w-[1.9vw] max-h-[27px] max-w-[27px]"
             width="27"
             height="27"
           />
-          <span class="font-source text-[13px] font-bold leading-[1.5] text-[#00a39d] whitespace-nowrap md:text-[clamp(11px,1.04vw,16px)]">
+          <span class="font-source text-[1.05vw] font-bold leading-none text-[#00a39d] whitespace-nowrap lg:text-[15px]">
             aljairy.official
           </span>
         </a>
@@ -62,12 +62,12 @@ import { siteConfig } from '../data/spmb';
         rel="noopener noreferrer"
         data-hero-item
         data-motion-btn
-        class="pointer-events-auto inline-flex items-center justify-center gap-3 rounded-[15px] border-[3.75px] border-[#f8ad3c] bg-[#00a29a] px-5 py-2.5 text-white transition hover:bg-[#009883] md:absolute md:right-[6.48%] md:bottom-[7.5%] md:h-[12.56%] md:w-[23.15%] md:gap-[1.04vw] md:px-0 md:py-0"
+        class="pointer-events-auto absolute right-[6.48%] bottom-[7.5%] inline-flex h-[12.56%] w-[23.15%] items-center justify-center gap-[1.04vw] rounded-[1.04vw] border-[0.26vw] border-[#f8ad3c] bg-[#00a29a] text-white transition hover:bg-[#009883] md:rounded-[15px] md:border-[3.75px]"
       >
-        <span class="text-[18px] font-bold leading-[1.5] whitespace-nowrap md:text-[clamp(14px,1.875vw,27px)]">
+        <span class="text-[1.875vw] font-bold leading-none whitespace-nowrap xl:text-[27px]">
           Daftar Sekarang
         </span>
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f8ad3c] p-1.5 md:h-[clamp(22px,2.5vw,36px)] md:w-[clamp(22px,2.5vw,36px)] md:p-[clamp(5px,0.625vw,9px)]">
+        <span class="flex h-[2.5vw] w-[2.5vw] max-h-[36px] max-w-[36px] shrink-0 items-center justify-center rounded-full bg-[#f8ad3c] p-[0.625vw]">
           <img src="/assets/icon-arrow-circle.svg" alt="" class="h-full w-full" width="18" height="18" />
         </span>
       </a>
