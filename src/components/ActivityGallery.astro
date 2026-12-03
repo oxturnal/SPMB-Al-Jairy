@@ -1,0 +1,42 @@
+---
+import { galleryBottomRow, galleryTopRow } from '../data/spmb';
+---
+
+<section id="galeri" class="bg-white py-10" data-gsap-group>
+  <div class="mx-auto max-w-[1280px] px-5 xl:px-0">
+    <h2 data-gsap-item class="text-[26px] font-bold leading-[30px] text-black md:text-[32px]">
+      Galeri Aktivitas
+    </h2>
+
+    <div class="mt-5 flex flex-col gap-3">
+      <div class="grid grid-cols-1 gap-3 md:h-[354px] md:grid-cols-3">
+        {
+          galleryTopRow.map((item, idx) => (
+            <div
+              data-motion-card
+              data-motion-index={idx}
+              class="h-[260px] overflow-hidden rounded-[6px] bg-[#e9e9e9] md:h-full"
+            >
+              <img src={item.src} alt={item.alt} class={item.imgClass} loading="lazy" />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 md:h-[354px] md:grid-cols-4">
+        {
+          galleryBottomRow.map((item, idx) => (
+            <div
+              data-motion-card
+              data-motion-index={idx + 3}
+              class={`h-[260px] overflow-hidden rounded-[6px] bg-[#e9e9e9] md:h-full ${idx === 2 ? 'md:col-span-2' : ''}`}
+            >
+              <img src={item.src} alt={item.alt} class={item.imgClass} loading="lazy" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+

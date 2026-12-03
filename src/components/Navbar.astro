@@ -1,0 +1,35 @@
+---
+import { siteConfig } from '../data/spmb';
+---
+
+<header class="sticky top-0 z-40 w-full bg-white shadow-[0px_4px_2px_rgba(0,0,0,0.15)]">
+  <div class="h-6 w-full bg-[#00a39d] md:h-[44px]"></div>
+  <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:h-[112px] md:px-20 md:py-0">
+    <a href="#" class="shrink-0" aria-label="SPMB Al-Jairy Beranda">
+      <img
+        src="/assets/logo-al-jairy.svg"
+        alt="Logo Al-Jairy"
+        class="h-[51px] w-[57px] md:h-[64px] md:w-[71px]"
+        width="71"
+        height="64"
+      />
+    </a>
+
+    <p class="text-center text-[15px] font-bold leading-[1.5] text-[#00a39d] sm:text-[22px] md:absolute md:left-1/2 md:-translate-x-1/2 md:text-[30px] md:whitespace-nowrap">
+      <span class="text-[#f8ad3c]">I</span>lmiah{' '}
+      <span class="text-[#f8ad3c]">M</span>andiri{' '}
+      <span class="text-[#f8ad3c]">A</span>manah{' '}
+      <span class="text-[#f8ad3c]">N</span>urani
+    </p>
+
+    <a
+      href={siteConfig.registrationUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-motion-btn
+      class="hidden shrink-0 items-center justify-center rounded-[8px] bg-[#00a39d] px-4 py-3 text-[14px] font-bold leading-[20px] text-white transition hover:bg-[#009883] sm:inline-flex md:h-[44px] md:w-[170px]"
+    >
+      Daftar Sekarang
+    </a>
+  </div>
+</header>

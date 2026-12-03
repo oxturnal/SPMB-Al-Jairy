@@ -1,0 +1,76 @@
+---
+import { registrationCalendar, registrationSteps } from '../data/spmb';
+---
+
+<section id="alur" class="bg-white py-10" data-gsap-group>
+  <div class="mx-auto max-w-[1280px] px-5 xl:px-0">
+    <h2 data-gsap-item class="text-center text-[26px] font-bold leading-[30px] text-black md:text-[32px]">
+      Alur dan Kalender Pendaftaran
+    </h2>
+    <p data-gsap-item class="mx-auto mt-5 max-w-[896px] text-center text-[16px] font-medium leading-[26px] text-black/35 md:text-[20px] md:leading-[30px]">
+      Calon murid pendaftar akan melalui 8 langkah pendaftaran yang akan diadakan dalam 5 periode
+    </p>
+
+    <!-- 8-Step Horizontal Stepper (Desktop) / 2x4 Grid (Mobile) -->
+    <div class="relative mx-auto mt-8 grid grid-cols-2 gap-y-6 gap-x-4 sm:grid-cols-4 lg:mt-10 lg:grid-cols-8 lg:gap-4 lg:py-6">
+      <div
+        class="pointer-events-none absolute top-[35px] right-[6%] left-[6%] hidden h-[4px] bg-[#00a39d] lg:block"
+        aria-hidden="true"
+      ></div>
+      {
+        registrationSteps.map((item) => (
+          <div data-gsap-item class="relative z-10 flex flex-col items-center gap-1.5 text-center">
+            <span class="flex h-[27px] w-[27px] items-center justify-center rounded-full bg-[#00a39d] font-source text-[20px] font-medium leading-[22.5px] text-white lg:text-[24px]">
+              {item.step}
+            </span>
+            <span class="font-source text-[16px] font-medium leading-[22.5px] text-black sm:text-[18px] xl:text-[24px] whitespace-nowrap">
+              {item.label}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- 5-Period Calendar Table -->
+    <div data-gsap-item class="mt-8 overflow-x-auto">
+      <table class="w-full min-w-[760px] border-separate border-spacing-0 overflow-hidden rounded-[15px] border border-[#00a39d] text-center">
+        <thead>
+          <tr class="bg-[#00a39d] text-white">
+            <th class="px-4 py-2 text-[16px] font-semibold leading-[30px] md:text-[20px]">Tahap</th>
+            <th class="px-4 py-2 text-[16px] font-semibold leading-[30px] md:text-[20px]">Periode Pendaftaran</th>
+            <th class="px-4 py-2 text-[16px] font-semibold leading-[30px] md:text-[20px]">Seleksi</th>
+            <th class="px-4 py-2 text-[16px] font-semibold leading-[30px] md:text-[20px]">Pengumuman Hasil</th>
+            <th class="px-4 py-2 text-[16px] font-semibold leading-[30px] md:text-[20px]">Batas Akhir Lapor Diri</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            registrationCalendar.map((row) => (
+              <tr class="bg-white text-black">
+                <td class="border-t border-r border-[#00a39d] px-4 py-2 text-[16px] font-medium leading-[30px] md:text-[20px]">
+                  {row.tahap}
+                </td>
+                <td class="border-t border-r border-[#00a39d] px-4 py-2 text-[16px] font-medium leading-[30px] md:text-[20px]">
+                  {row.periode}
+                </td>
+                <td class="border-t border-r border-[#00a39d] px-4 py-2 text-[16px] font-medium leading-[30px] md:text-[20px]">
+                  {row.seleksi}
+                </td>
+                <td class="border-t border-r border-[#00a39d] px-4 py-2 text-[16px] font-medium leading-[30px] md:text-[20px]">
+                  {row.pengumuman}
+                </td>
+                <td class="border-t border-[#00a39d] px-4 py-2 text-[16px] font-medium leading-[30px] md:text-[20px]">
+                  {row.laporDiri}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p data-gsap-item class="mt-5 text-center font-source text-[15px] font-medium leading-[22.5px] text-[#ff7e7e]">
+      *Jalur Internal, Jalur Afirmasi, Prioritas KB-TK periode pendaftarannya mengikuti Early Bird I dan Early Bird II.
+    </p>
+  </div>
+</section>

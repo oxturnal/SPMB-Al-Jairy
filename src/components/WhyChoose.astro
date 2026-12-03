@@ -1,0 +1,32 @@
+---
+import { whyChooseFeatures } from '../data/spmb';
+---
+
+<section id="mengapa" class="bg-white py-10" data-gsap-group>
+  <div class="mx-auto max-w-[1280px] px-5 xl:px-0">
+    <h2 data-gsap-item class="text-center text-[26px] font-bold leading-[30px] text-black md:text-[32px]">
+      Mengapa Al-Jairy?
+    </h2>
+    <p data-gsap-item class="mx-auto mt-[21px] max-w-[862px] text-center text-[16px] font-medium leading-[26px] text-black/35 md:text-[20px] md:leading-[30px]">
+      Al-Jairy berkomitmen menghadirkan pendidikan Islam modern yang menyeimbangkan ilmu pengetahuan, teknologi, dan pembentukan akhlak mulia.
+    </p>
+
+    <div class="mt-[21px] grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        whyChooseFeatures.map((feature, idx) => (
+          <article
+            data-motion-card
+            data-motion-index={idx}
+            class="flex min-h-[134px] flex-col items-center justify-center gap-3 rounded-[12px] border border-black/15 bg-white p-4 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.15)] transition-colors hover:border-[#00a39d]/50"
+          >
+            <img src={feature.icon} alt="" class="h-[60px] w-[60px]" width="60" height="60" />
+            <h3 class="text-center text-[18px] font-semibold leading-[30px] text-black md:text-[20px]">
+              {feature.title}
+            </h3>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+

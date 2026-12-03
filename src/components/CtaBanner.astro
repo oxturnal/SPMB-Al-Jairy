@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../data/spmb';
+
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<section class="w-full bg-[#00a39d]" data-gsap-group>
+  <div class="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-6 px-5 py-10 md:flex-row md:px-20">
+    <div data-gsap-item class="text-center text-[28px] font-bold leading-normal text-white md:text-left md:text-[40px]">
+      {lines.map((line) => <p>{line}</p>)}
+    </div>
+
+    <a
+      href={siteConfig.registrationUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-gsap-item
+      data-motion-btn
+      class="inline-flex h-[48px] shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#f8ad3c] px-4 py-3 text-[14px] font-bold leading-[20px] text-black drop-shadow-[0px_4px_2px_rgba(0,0,0,0.15)] transition hover:bg-[#df9c36]"
+    >
+      <span>Daftar Sekarang</span>
+      <img src="/assets/icon-chevron-right.svg" alt="" class="h-6 w-6" width="24" height="24" />
+    </a>
+  </div>
+</section>

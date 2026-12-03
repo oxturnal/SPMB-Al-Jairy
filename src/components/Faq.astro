@@ -1,0 +1,43 @@
+---
+import { faqs } from "../data/spmb";
+---
+
+<section id="faq" class="bg-white py-10" data-gsap-group>
+  <div class="mx-auto max-w-[1280px] px-5 xl:px-0">
+    <h2
+      data-gsap-item
+      class="text-center text-[26px] font-bold leading-[30px] text-black md:text-[32px]"
+    >
+      FAQ
+    </h2>
+    <p
+      data-gsap-item
+      class="mx-auto mt-5 max-w-[896px] text-center text-[16px] font-medium leading-[26px] text-black/35 md:text-[20px] md:leading-[30px]"
+    >
+      Temukan jawaban dari pertanyaan yang sering ditanyakan
+    </p>
+
+    <div class="mt-5 flex flex-col gap-2 py-5 md:py-10">
+      {faqs.map((faq) => (
+        <details
+          data-gsap-item
+          class="group overflow-hidden rounded-[10px] border border-[#00a39d] bg-white"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-[18px] text-left text-[16px] font-semibold leading-[24px] text-black">
+            <span>{faq.question}</span>
+            <img
+              src="/assets/icon-chevron-down.svg"
+              alt=""
+              class="h-6 w-6 shrink-0 transition-transform duration-200 group-open:rotate-180"
+              width="24"
+              height="24"
+            />
+          </summary>
+          <div class="border-t border-slate-100 px-6 py-4 text-[15px] leading-[24px] text-slate-700">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import { programLevels } from '../data/spmb';
+---
+
+<section id="program" class="bg-white py-10" data-gsap-group>
+  <div class="mx-auto max-w-[1280px] px-5 xl:px-0">
+    <h2 data-gsap-item class="text-center text-[26px] font-bold leading-[30px] text-black md:text-[32px]">
+      Pilihan Jenjang
+    </h2>
+    <p data-gsap-item class="mx-auto mt-5 max-w-[1002px] text-center text-[16px] font-medium leading-[26px] text-black/35 md:text-[20px] md:leading-[30px]">
+      Dengan nilai IMAN, Al-Jairy berkomitmen menghadirkan pendidikan Islam modern yang menyeimbangkan ilmu pengetahuan, teknologi, dan pembentukan akhlak mulia berlandaskan nilai-nilai Islam.
+    </p>
+
+    <div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        programLevels.map((level, idx) => (
+          <article
+            data-motion-card
+            data-motion-index={idx}
+            class="flex flex-col gap-5 rounded-[12px]"
+          >
+            <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white shadow-[0px_4px_4px_0px_rgba(0,0,0,0.15)]">
+              <img
+                src={level.image}
+                alt={level.title}
+                class={level.imageClass || 'h-full w-full object-cover object-top'}
+                loading="lazy"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between gap-6 md:min-h-[290px]">
+              <div class="flex flex-col gap-2">
+                <h3 class="text-[24px] font-bold leading-[30px] text-black">
+                  {level.title}
+                </h3>
+                <p class="text-[16px] font-normal leading-[30px] text-black">
+                  {level.description}
+                </p>
+              </div>
+
+              <a
+                href={level.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-motion-btn
+                class="inline-flex h-[44px] w-fit items-center justify-center rounded-[8px] border-2 border-[#00a39d] px-4 py-3 text-[14px] font-bold leading-[20px] text-[#00a39d] transition hover:bg-[#e6f6f4]"
+              >
+                Pelajari Lebih Lanjut
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

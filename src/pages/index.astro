@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Programs from '../components/Programs.astro';
+import ActivityGallery from '../components/ActivityGallery.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import AdmissionPaths from '../components/AdmissionPaths.astro';
+import RegistrationFlow from '../components/RegistrationFlow.astro';
+import FeeSection from '../components/FeeSection.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+---
+
+<Layout>
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <WhyChoose />
+    <Programs />
+    <ActivityGallery />
+    <CtaBanner lines={['Tumbuh Bersama Al-Jairy']} />
+    <AdmissionPaths />
+    <RegistrationFlow />
+    <FeeSection />
+    <CtaBanner lines={['Membangun Akhlak,', 'Mengembangkan Potensi']} />
+    <Faq />
+  </main>
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

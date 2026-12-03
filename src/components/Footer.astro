@@ -1,0 +1,103 @@
+---
+import { siteConfig } from '../data/spmb';
+---
+
+<footer class="w-full bg-[#00a39d] text-white" data-gsap-group>
+  <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 border-b border-white/55 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4 md:px-20">
+    <!-- Alamat -->
+    <div data-gsap-item class="flex flex-col items-start gap-4 lg:max-w-[309px]">
+      <h2 class="font-poppins text-[20px] font-bold leading-[30px]">
+        {siteConfig.schoolFullName}
+      </h2>
+      <div class="font-poppins text-[16px] font-normal leading-[25px] tracking-[0.32px]">
+        {siteConfig.addressLines.map((line) => <p>{line}</p>)}
+      </div>
+      <a
+        href={siteConfig.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 py-2 text-[14px] font-semibold leading-[20px] text-white transition hover:underline"
+      >
+        <span>Lihat alamat di peta</span>
+        <img src="/assets/icon-chevron-right-white.svg" alt="" class="h-6 w-6" width="24" height="24" />
+      </a>
+    </div>
+
+    <!-- Jam Operasional -->
+    <div data-gsap-item class="flex flex-col items-start gap-4">
+      <h2 class="text-[20px] font-semibold leading-[30px]">Jam Operasional</h2>
+      <div class="flex flex-col gap-4 font-poppins text-[14px] tracking-[0.28px]">
+        <div class="flex items-center gap-4">
+          <span class="w-[113px]">Senin - Jumat</span>
+          <span class="text-[16px]">•</span>
+          <span>07:00 - 16:00</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="w-[113px]">Sabtu - Minggu</span>
+          <span class="text-[16px]">•</span>
+          <span>Libur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informasi & Konsultasi -->
+    <div data-gsap-item class="flex flex-col items-start gap-4">
+      <h2 class="text-[20px] font-semibold leading-[30px]">Informasi &amp; Konsultasi</h2>
+      <div class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px]">
+        <img src="/assets/icon-phone.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
+        <div>
+          <p>KB/TK: {siteConfig.contacts.kbtk}</p>
+          <p>MI: {siteConfig.contacts.mi}</p>
+        </div>
+      </div>
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px] transition hover:underline"
+      >
+        <img src="/assets/icon-email.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
+        <span>{siteConfig.email}</span>
+      </a>
+    </div>
+
+    <!-- Sosial Media -->
+    <div data-gsap-item class="flex flex-col items-start gap-4">
+      <h2 class="text-[20px] font-semibold leading-[30px]">Sosial Media</h2>
+      <div class="flex items-center gap-3">
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram Al-Jairy"
+          class="transition hover:opacity-80"
+        >
+          <img src="/assets/icon-social-ig.svg" alt="Instagram" class="h-6 w-6" width="24" height="24" />
+        </a>
+        <span aria-label="Facebook Al-Jairy" class="opacity-90">
+          <img src="/assets/icon-social-fb.svg" alt="Facebook" class="h-6 w-6" width="24" height="24" />
+        </span>
+        <a
+          href={siteConfig.tiktokUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok Al-Jairy"
+          class="transition hover:opacity-80"
+        >
+          <img src="/assets/icon-social-tiktok.svg" alt="TikTok" class="h-6 w-6" width="24" height="24" />
+        </a>
+        <a
+          href={siteConfig.youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube Al-Jairy"
+          class="transition hover:opacity-80"
+        >
+          <img src="/assets/icon-social-youtube.svg" alt="YouTube" class="h-6 w-6" width="24" height="24" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex h-[44px] items-center justify-center text-center text-[12px] font-normal leading-[20px] text-white">
+    {siteConfig.copyright}
+  </div>
+</footer>

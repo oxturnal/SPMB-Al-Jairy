@@ -1,0 +1,136 @@
+---
+import { feePackages } from '../data/spmb';
+---
+
+<section id="biaya" class="bg-white py-10" data-gsap-group>
+  <div class="mx-auto max-w-[1280px] px-5 xl:px-0">
+    <h2 data-gsap-item class="text-center text-[26px] font-bold leading-[30px] text-black md:text-[32px]">
+      Informasi Biaya
+    </h2>
+    <p data-gsap-item class="mx-auto mt-5 max-w-[862px] text-center text-[16px] font-medium leading-[26px] text-black/35 md:text-[20px] md:leading-[30px]">
+      Berikut detail biaya dari masing-masing jenjang
+    </p>
+
+    <div data-gsap-item class="mt-5 flex items-center justify-between gap-2 md:gap-4">
+      <button
+        type="button"
+        id="fee-prev-btn"
+        aria-label="Lihat paket biaya sebelumnya"
+        class="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-slate-100"
+      >
+        <img src="/assets/icon-arrow-back.svg" alt="" class="h-6 w-6" width="24" height="24" />
+      </button>
+
+      <div class="min-w-0 flex-1">
+        {
+          feePackages.map((pkg, idx) => (
+            <div
+              data-fee-panel={idx}
+              class:list={['flex flex-col gap-6', idx !== 0 && 'hidden']}
+            >
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-[20px] font-bold leading-[30px] text-[#00a39d] md:text-[24px]">
+                  {pkg.title}
+                </h3>
+                <div class="flex items-center gap-2">
+                  {feePackages.map((tab, tabIdx) => (
+                    <button
+                      type="button"
+                      data-fee-tab={tabIdx}
+                      class:list={[
+                        'cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition',
+                        tabIdx === idx
+                          ? 'bg-[#00a39d] text-white'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                      ]}
+                    >
+                      {tab.id.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="overflow-x-auto rounded-[8px] border border-[#cbd5e1]">
+                <table class="w-full min-w-[820px] border-collapse font-roboto text-[14px] leading-[20px]">
+                  <thead>
+                    <tr class="bg-[#00a39d] font-bold text-white">
+                      <th class="w-[280px] px-4 py-[14px] text-left">Jalur/kategori</th>
+                      <th class="px-4 py-[14px] text-right">Form/Tes</th>
+                      <th class="px-4 py-[14px] text-right">DSPP</th>
+                      <th class="px-4 py-[14px] text-right">IPP</th>
+                      <th class="px-4 py-[14px] text-right">Seragam</th>
+                      <th class="px-4 py-[14px] text-right">Buku</th>
+                      <th class="px-4 py-[14px] text-right">Kegiatan</th>
+                      <th class="px-4 py-[14px] text-right">TOTAL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pkg.rows.map((row, rIdx) => (
+                      <tr
+                        class:list={[
+                          'text-[#1e293b]',
+                          rIdx % 2 === 0 ? 'bg-white' : 'bg-[#f8fafc]',
+                          rIdx !== pkg.rows.length - 1 && 'border-b border-[#cbd5e1]',
+                        ]}
+                      >
+                        <td class="px-4 py-[14px] text-left">{row.kategori}</td>
+                        <td class="px-4 py-[14px] text-right">{row.formTes}</td>
+                        <td class="px-4 py-[14px] text-right">{row.dspp}</td>
+                        <td class="px-4 py-[14px] text-right">{row.ipp}</td>
+                        <td class="px-4 py-[14px] text-right">{row.seragam}</td>
+                        <td class="px-4 py-[14px] text-right">{row.buku}</td>
+                        <td class="px-4 py-[14px] text-right">{row.kegiatan}</td>
+                        <td class="bg-[#f0fdfa] px-4 py-[14px] text-right font-bold">{row.total}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        id="fee-next-btn"
+        aria-label="Lihat paket biaya berikutnya"
+        class="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-slate-100"
+      >
+        <img src="/assets/icon-arrow-back.svg" alt="" class="h-6 w-6 rotate-180" width="24" height="24" />
+      </button>
+    </div>
+
+    <div data-gsap-item class="mt-5 text-center font-source text-[15px] font-medium leading-[22.5px] text-[#ff7e7e]">
+      <p>*IPP dibayarkan setiap bulan, IPP yang tercantum pada total hanya IPP bulan Juli 2027.</p>
+      <p>*Skema pembayaran yang disediakan yaitu lunas/cicilan 3x/cicilan 6x/cicilan 10x</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const panels = document.querySelectorAll<HTMLElement>('[data-fee-panel]');
+  const prevBtn = document.getElementById('fee-prev-btn');
+  const nextBtn = document.getElementById('fee-next-btn');
+  let activeIndex = 0;
+
+  function showFeePanel(index: number) {
+    const total = panels.length;
+    if (total === 0) return;
+    activeIndex = ((index % total) + total) % total;
+    panels.forEach((panel, idx) => {
+      panel.classList.toggle('hidden', idx !== activeIndex);
+    });
+  }
+
+  prevBtn?.addEventListener('click', () => showFeePanel(activeIndex - 1));
+  nextBtn?.addEventListener('click', () => showFeePanel(activeIndex + 1));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-fee-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.feeTab ?? '0');
+      showFeePanel(idx);
+    });
+  });
+</script>
+
