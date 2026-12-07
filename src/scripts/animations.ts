@@ -6,6 +6,11 @@ import { animate, hover, inView } from 'motion';
 gsap.registerPlugin(ScrollTrigger);
 
 export function initAnimations() {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) return;
 
@@ -16,6 +21,7 @@ export function initAnimations() {
     smoothWheel: true,
   });
 
+  lenis.scrollTo(0, { immediate: true });
   lenis.on('scroll', ScrollTrigger.update);
 
   gsap.ticker.add((time) => {

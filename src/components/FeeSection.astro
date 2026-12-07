@@ -28,11 +28,11 @@ import { feePackages } from '../data/spmb';
               data-fee-panel={idx}
               class:list={['flex flex-col gap-6', idx !== 0 && 'hidden']}
             >
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-[20px] font-bold leading-[30px] text-[#00a39d] md:text-[24px]">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <h3 class="text-center text-[18px] font-bold leading-[28px] text-[#00a39d] sm:text-left sm:text-[20px] md:text-[24px] md:leading-[30px]">
                   {pkg.title}
                 </h3>
-                <div class="flex shrink-0 items-center gap-2">
+                <div class="flex shrink-0 flex-wrap items-center justify-center gap-2 sm:justify-end">
                   {feePackages.map((tab, tabIdx) => (
                     <button
                       type="button"
