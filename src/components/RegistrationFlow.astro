@@ -1,5 +1,15 @@
 ---
-import { registrationCalendar, registrationSteps } from '../data/spmb';
+import {
+  registrationCalendar as defaultRegistrationCalendar,
+  registrationSteps,
+  type CalendarRow,
+} from '../data/spmb';
+
+interface Props {
+  calendarRows?: CalendarRow[];
+}
+
+const { calendarRows = defaultRegistrationCalendar } = Astro.props;
 ---
 
 <section id="alur" class="bg-white py-10" data-gsap-group>
@@ -37,7 +47,7 @@ import { registrationCalendar, registrationSteps } from '../data/spmb';
     <!-- 5-Period Calendar Cards (Mobile) -->
     <div data-gsap-item class="mt-8 flex flex-col gap-5 md:hidden">
       {
-        registrationCalendar.map((row) => (
+        calendarRows.map((row) => (
           <div class="relative pt-3">
             <span class="absolute top-0 left-0 z-10 inline-flex items-center rounded-full bg-[#00a39d] px-4 py-1 text-[14px] font-semibold leading-[20px] text-white">
               {row.tahap}
@@ -79,7 +89,7 @@ import { registrationCalendar, registrationSteps } from '../data/spmb';
         </thead>
         <tbody>
           {
-            registrationCalendar.map((row) => (
+            calendarRows.map((row) => (
               <tr class="bg-white text-black">
                 <td class="border-t border-r border-[#00a39d] px-4 py-2 text-[16px] font-medium leading-[30px] md:text-[20px]">
                   {row.tahap}

@@ -1,12 +1,22 @@
 ---
 import { siteConfig } from '../data/spmb';
+
+interface Props {
+  bannerSrc?: string;
+  bannerAlt?: string;
+}
+
+const {
+  bannerSrc = '/assets/hero-banner.webp',
+  bannerAlt = 'SPMB Al-Jairy Islamic School 2026/2027',
+} = Astro.props;
 ---
 
 <section class="relative w-full overflow-hidden bg-white">
   <div class="relative w-full aspect-[1440/600]">
     <img
-      src="/assets/hero-banner.webp"
-      alt="SPMB Al-Jairy Islamic School 2026/2027"
+      src={bannerSrc}
+      alt={bannerAlt}
       class="block h-full w-full object-cover"
       width="1440"
       height="600"

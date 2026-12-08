@@ -1,5 +1,11 @@
 ---
-import { feePackages } from '../data/spmb';
+import { feePackages as defaultFeePackages, type FeePackage } from '../data/spmb';
+
+interface Props {
+  packages?: FeePackage[];
+}
+
+const { packages: feePackages = defaultFeePackages } = Astro.props;
 ---
 
 <section id="biaya" class="bg-white py-10" data-gsap-group>

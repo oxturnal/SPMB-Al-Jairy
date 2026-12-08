@@ -1,5 +1,11 @@
 ---
 import { programLevels } from '../data/spmb';
+
+interface Props {
+  imageMap?: Record<string, { url: string; alt: string }>;
+}
+
+const { imageMap = {} } = Astro.props;
 ---
 
 <section id="program" class="bg-white py-10" data-gsap-group>
@@ -13,7 +19,11 @@ import { programLevels } from '../data/spmb';
 
     <div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
-        programLevels.map((level, idx) => (
+        programLevels.map((level, idx) => {
+          const dynamicImage = level.slotKey ? imageMap[level.slotKey] : undefined;
+          const imgSrc = dynamicImage?.url || level.image;
+          const imgAlt = dynamicImage?.alt || level.title;
+          return (
           <article
             data-motion-card
             data-motion-index={idx}
@@ -21,8 +31,8 @@ import { programLevels } from '../data/spmb';
           >
             <div class="h-[340px] w-full overflow-hidden rounded-[12px] bg-white shadow-[0px_4px_4px_0px_rgba(0,0,0,0.15)]">
               <img
-                src={level.image}
-                alt={level.title}
+                src={imgSrc}
+                alt={imgAlt}
                 class={level.imageClass || 'h-full w-full object-cover object-top'}
                 loading="lazy"
                 decoding="async"
@@ -50,7 +60,8 @@ import { programLevels } from '../data/spmb';
               </a>
             </div>
           </article>
-        ))
+          );
+        })
       }
     </div>
   </div>

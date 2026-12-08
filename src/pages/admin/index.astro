@@ -1,0 +1,1165 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getAdminSession } from '../../lib/auth';
+import { checkDbHealth } from '../../lib/db';
+import { getAllSiteImages } from '../../lib/images';
+import { getFeePackages, getRegistrationCalendar } from '../../lib/tables';
+
+const session = getAdminSession(Astro.cookies);
+if (!session.authenticated) {
+  return Astro.redirect('/admin/login');
+}
+
+const [{ items }, { rows: calendarRows }, { packages: feePackages }, dbHealth] = await Promise.all([
+  getAllSiteImages(),
+  getRegistrationCalendar(),
+  getFeePackages(),
+  checkDbHealth(),
+]);
+
+const sections = ['Semua', 'Hero Banner', 'Pilihan Jenjang', 'Galeri Aktivitas'];
+---
+
+<Layout
+  title="Panel Admin — SPMB Al-Jairy"
+  description="Panel admin untuk mengelola gambar, kalender pendaftaran, dan rincian biaya SPMB Al-Jairy."
+  heroBannerUrl=""
+  enableAnimations={false}
+>
+  <div class="min-h-screen bg-slate-50">
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div class="flex items-center gap-3">
+          <img src="/assets/logo-al-jairy.svg" alt="Logo Al-Jairy" class="h-10 w-auto" width="45" height="40" />
+          <div>
+            <h1 class="text-lg font-bold text-slate-900">Admin SPMB Al-Jairy</h1>
+            <p class="text-xs text-slate-500">
+              Kelola gambar &amp; isi tabel halaman utama • Login sebagai{' '}
+              <span class="font-semibold text-slate-700">{session.username}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span
+            class:list={[
+              'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold',
+              dbHealth.connected
+                ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+                : 'bg-red-50 text-red-700 ring-1 ring-red-200',
+            ]}
+          >
+            <span
+              class:list={[
+                'h-2 w-2 rounded-full',
+                dbHealth.connected ? 'bg-emerald-500' : 'bg-red-500',
+              ]}
+            ></span>
+            {dbHealth.connected ? `MySQL Terhubung (${dbHealth.database})` : 'MySQL Terputus'}
+          </span>
+
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            Lihat Website ↗
+          </a>
+
+          <button
+            id="logout-btn"
+            type="button"
+            class="cursor-pointer rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <nav class="mx-auto flex max-w-7xl gap-2 overflow-x-auto border-t border-slate-100 px-4 py-2.5 sm:px-6" aria-label="Menu Admin">
+        <button
+          type="button"
+          data-admin-tab="images"
+          class="cursor-pointer whitespace-nowrap rounded-lg bg-[#00a39d] px-4 py-2 text-xs font-bold text-white transition"
+        >
+          Gambar Konten ({items.length})
+        </button>
+        <button
+          type="button"
+          data-admin-tab="calendar"
+          class="cursor-pointer whitespace-nowrap rounded-lg bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
+        >
+          Kalender Pendaftaran ({calendarRows.length})
+        </button>
+        <button
+          type="button"
+          data-admin-tab="fees"
+          class="cursor-pointer whitespace-nowrap rounded-lg bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
+        >
+          Tabel Biaya ({feePackages.length} Jenjang)
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      {
+        !dbHealth.connected && (
+          <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            <p class="font-bold">Koneksi ke database MySQL/MariaDB gagal:</p>
+            <p class="mt-1 font-mono text-xs">{dbHealth.error}</p>
+            <p class="mt-2 text-xs text-red-700">
+              Pastikan layanan MySQL/MariaDB sudah berjalan dan konfigurasi{' '}
+              <code class="rounded bg-red-100 px-1 py-0.5">.env</code> (<code>DB_HOST</code>,{' '}
+              <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>,{' '}
+              <code>DB_NAME</code>) sudah sesuai. Halaman publik sementara menampilkan data bawaan.
+            </p>
+          </div>
+        )
+      }
+
+      <!-- PANEL 1: GAMBAR KONTEN -->
+      <section data-admin-panel="images">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter bagian gambar">
+            {
+              sections.map((section, idx) => (
+                <button
+                  type="button"
+                  data-section-filter={section}
+                  class:list={[
+                    'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition',
+                    idx === 0
+                      ? 'bg-[#00a39d] text-white'
+                      : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100',
+                  ]}
+                >
+                  {section}
+                </button>
+              ))
+            }
+          </div>
+
+          <p class="text-xs text-slate-500">
+            Format didukung: JPG, PNG, WebP, AVIF, GIF (maks. 5 MB).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {
+            items.map((item) => (
+              <article
+                data-slot-card={item.slotKey}
+                data-slot-section={item.section}
+                class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+              >
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <img
+                    data-preview-img
+                    src={item.imageUrl}
+                    alt={item.altText}
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                  <span class="absolute top-3 left-3 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                    {item.section}
+                  </span>
+                  <span
+                    data-status-badge
+                    class:list={[
+                      'absolute top-3 right-3 rounded-full px-2.5 py-1 text-[11px] font-semibold',
+                      item.isCustomized
+                        ? 'bg-[#f8ad3c] text-slate-900'
+                        : 'bg-white/90 text-slate-700',
+                    ]}
+                  >
+                    {item.isCustomized ? 'Custom' : 'Bawaan'}
+                  </span>
+                </div>
+
+                <form data-slot-form class="flex flex-1 flex-col gap-3.5 p-5">
+                  <input type="hidden" name="slotKey" value={item.slotKey} />
+
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="text-base font-bold text-slate-900">{item.label}</h2>
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">
+                        {item.slotKey}
+                      </code>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-500">{item.description}</p>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700">
+                      Pilih Gambar Baru
+                    </label>
+                    <input
+                      data-file-input
+                      type="file"
+                      name="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+                      class="mt-1 block w-full cursor-pointer rounded-lg border border-slate-300 bg-slate-50 text-xs text-slate-600 file:mr-3 file:cursor-pointer file:border-0 file:bg-[#00a39d] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#008e89]"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700">
+                      Teks Alternatif (Alt Text)
+                    </label>
+                    <input
+                      data-alt-input
+                      type="text"
+                      name="altText"
+                      value={item.altText}
+                      maxlength={255}
+                      class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 outline-none transition focus:border-[#00a39d] focus:ring-2 focus:ring-[#00a39d]/20"
+                    />
+                  </div>
+
+                  <div data-feedback class="hidden rounded-lg px-3 py-2 text-xs font-medium"></div>
+
+                  <div class="mt-auto flex items-center gap-2 pt-1">
+                    <button
+                      type="submit"
+                      data-save-btn
+                      disabled={!dbHealth.connected}
+                      class="flex-1 cursor-pointer rounded-lg bg-[#00a39d] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#008e89] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      Simpan Perubahan
+                    </button>
+
+                    <button
+                      type="button"
+                      data-reset-btn
+                      disabled={!dbHealth.connected || !item.isCustomized}
+                      class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </form>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- PANEL 2: KALENDER PENDAFTARAN -->
+      <section data-admin-panel="calendar" class="hidden">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Tabel Alur &amp; Kalender Pendaftaran</h2>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Ubah jadwal tahap, periode pendaftaran, seleksi, pengumuman hasil, dan batas akhir lapor diri.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="calendar-add-btn"
+                type="button"
+                disabled={!dbHealth.connected}
+                class="cursor-pointer rounded-lg bg-[#00a39d] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#008e89] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                + Tambah Baris
+              </button>
+              <button
+                id="calendar-reset-btn"
+                type="button"
+                disabled={!dbHealth.connected}
+                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Reset Default
+              </button>
+            </div>
+          </div>
+
+          <div id="calendar-feedback" class="mt-4 hidden rounded-lg px-3.5 py-2.5 text-xs font-medium"></div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[920px] border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
+                  <th class="w-16 px-2.5 py-3">Urutan</th>
+                  <th class="px-2.5 py-3">Tahap</th>
+                  <th class="px-2.5 py-3">Periode Pendaftaran</th>
+                  <th class="px-2.5 py-3">Seleksi</th>
+                  <th class="px-2.5 py-3">Pengumuman Hasil</th>
+                  <th class="px-2.5 py-3">Batas Akhir Lapor Diri</th>
+                  <th class="w-40 px-2.5 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="calendar-tbody" class="divide-y divide-slate-200">
+                {
+                  calendarRows.map((row) => (
+                    <tr data-cal-row data-cal-id={row.id} class="hover:bg-slate-50/70">
+                      <td class="px-2 py-2.5">
+                        <input
+                          data-field="sortOrder"
+                          type="number"
+                          value={row.sortOrder}
+                          class="w-14 rounded-md border border-slate-300 px-2 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                        />
+                      </td>
+                      <td class="px-2 py-2.5">
+                        <input
+                          data-field="tahap"
+                          type="text"
+                          value={row.tahap}
+                          class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                        />
+                      </td>
+                      <td class="px-2 py-2.5">
+                        <input
+                          data-field="periode"
+                          type="text"
+                          value={row.periode}
+                          class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                        />
+                      </td>
+                      <td class="px-2 py-2.5">
+                        <input
+                          data-field="seleksi"
+                          type="text"
+                          value={row.seleksi}
+                          class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                        />
+                      </td>
+                      <td class="px-2 py-2.5">
+                        <input
+                          data-field="pengumuman"
+                          type="text"
+                          value={row.pengumuman}
+                          class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                        />
+                      </td>
+                      <td class="px-2 py-2.5">
+                        <input
+                          data-field="laporDiri"
+                          type="text"
+                          value={row.laporDiri}
+                          class="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                        />
+                      </td>
+                      <td class="px-2 py-2.5 text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          data-cal-save
+                          disabled={!dbHealth.connected}
+                          class="cursor-pointer rounded-md bg-[#00a39d] px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#008e89] disabled:opacity-50"
+                        >
+                          Simpan
+                        </button>
+                        <button
+                          type="button"
+                          data-cal-delete
+                          disabled={!dbHealth.connected}
+                          class="ml-1 cursor-pointer rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-50"
+                        >
+                          Hapus
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: TABEL BIAYA -->
+      <section data-admin-panel="fees" class="hidden">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Tabel Informasi Biaya per Jenjang</h2>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Pilih jenjang untuk mengubah judul paket, nominal komponen biaya, atau menambah/menghapus kategori.
+              </p>
+            </div>
+            <button
+              id="fees-reset-btn"
+              type="button"
+              disabled={!dbHealth.connected}
+              class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Reset Semua Biaya ke Default
+            </button>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            {
+              feePackages.map((pkg, idx) => (
+                <button
+                  type="button"
+                  data-fee-admin-tab={pkg.id}
+                  class:list={[
+                    'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition',
+                    idx === 0
+                      ? 'bg-[#00a39d] text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
+                  ]}
+                >
+                  {pkg.id}
+                </button>
+              ))
+            }
+          </div>
+
+          <div id="fees-feedback" class="mt-4 hidden rounded-lg px-3.5 py-2.5 text-xs font-medium"></div>
+
+          {
+            feePackages.map((pkg, idx) => (
+              <div
+                data-fee-admin-panel={pkg.id}
+                class:list={['mt-5 space-y-4', idx !== 0 && 'hidden']}
+              >
+                <div class="flex flex-wrap items-end justify-between gap-3 rounded-xl bg-slate-50 p-4">
+                  <div class="min-w-[260px] flex-1">
+                    <label class="block text-xs font-semibold text-slate-700">
+                      Judul Paket ({pkg.id})
+                    </label>
+                    <input
+                      type="text"
+                      data-fee-title-input={pkg.id}
+                      value={pkg.title}
+                      class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-[#00a39d] focus:outline-none"
+                    />
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      data-fee-save-title={pkg.id}
+                      disabled={!dbHealth.connected}
+                      class="cursor-pointer rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-900 disabled:opacity-50"
+                    >
+                      Simpan Judul
+                    </button>
+                    <button
+                      type="button"
+                      data-fee-add-row={pkg.id}
+                      disabled={!dbHealth.connected}
+                      class="cursor-pointer rounded-lg bg-[#00a39d] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#008e89] disabled:opacity-50"
+                    >
+                      + Tambah Kategori
+                    </button>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[1080px] border-collapse text-left text-xs">
+                    <thead>
+                      <tr class="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
+                        <th class="w-14 px-2 py-2.5">Urutan</th>
+                        <th class="w-48 px-2 py-2.5">Jalur/kategori</th>
+                        <th class="px-2 py-2.5">Form/Tes</th>
+                        <th class="px-2 py-2.5">DSPP</th>
+                        <th class="px-2 py-2.5">IPP</th>
+                        <th class="px-2 py-2.5">Seragam</th>
+                        <th class="px-2 py-2.5">Buku</th>
+                        <th class="px-2 py-2.5">Kegiatan</th>
+                        <th class="px-2 py-2.5">TOTAL</th>
+                        <th class="w-48 px-2 py-2.5 text-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody data-fee-tbody={pkg.id} class="divide-y divide-slate-200">
+                      {pkg.rows.map((row) => (
+                        <tr data-fee-row data-fee-id={row.id} data-fee-pkg={pkg.id} class="hover:bg-slate-50/70">
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="sortOrder"
+                              type="number"
+                              value={row.sortOrder}
+                              class="w-12 rounded-md border border-slate-300 px-1.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="kategori"
+                              type="text"
+                              value={row.kategori}
+                              class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="formTes"
+                              type="text"
+                              value={row.formTes}
+                              class="w-20 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="dspp"
+                              type="text"
+                              value={row.dspp}
+                              class="w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="ipp"
+                              type="text"
+                              value={row.ipp}
+                              class="w-20 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="seragam"
+                              type="text"
+                              value={row.seragam}
+                              class="w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="buku"
+                              type="text"
+                              value={row.buku}
+                              class="w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="kegiatan"
+                              type="text"
+                              value={row.kegiatan}
+                              class="w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2">
+                            <input
+                              data-field="total"
+                              type="text"
+                              value={row.total}
+                              class="w-24 rounded-md border border-[#00a39d]/40 bg-[#f0fdfa] px-2 py-1.5 text-right text-xs font-bold focus:border-[#00a39d] focus:outline-none"
+                            />
+                          </td>
+                          <td class="px-1.5 py-2 text-right whitespace-nowrap">
+                            <button
+                              type="button"
+                              data-fee-calc
+                              title="Hitung total otomatis dari 6 kolom komponen"
+                              class="cursor-pointer rounded-md border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100"
+                            >
+                              Hitung
+                            </button>
+                            <button
+                              type="button"
+                              data-fee-save
+                              disabled={!dbHealth.connected}
+                              class="ml-1 cursor-pointer rounded-md bg-[#00a39d] px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#008e89] disabled:opacity-50"
+                            >
+                              Simpan
+                            </button>
+                            <button
+                              type="button"
+                              data-fee-delete
+                              disabled={!dbHealth.connected}
+                              class="ml-1 cursor-pointer rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-50"
+                            >
+                              Hapus
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const logoutBtn = document.getElementById('logout-btn');
+    logoutBtn?.addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      window.location.href = '/admin/login';
+    });
+
+    // Top-level admin tabs
+    const adminTabs = document.querySelectorAll<HTMLButtonElement>('[data-admin-tab]');
+    const adminPanels = document.querySelectorAll<HTMLElement>('[data-admin-panel]');
+
+    adminTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.adminTab || 'images';
+        adminTabs.forEach((other) => {
+          const active = other === tab;
+          other.className = active
+            ? 'cursor-pointer whitespace-nowrap rounded-lg bg-[#00a39d] px-4 py-2 text-xs font-bold text-white transition'
+            : 'cursor-pointer whitespace-nowrap rounded-lg bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-200';
+        });
+        adminPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.dataset.adminPanel !== target);
+        });
+      });
+    });
+
+    function showBanner(box: HTMLElement | null, message: string, isError: boolean) {
+      if (!box) return;
+      box.textContent = message;
+      box.className = isError
+        ? 'mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700'
+        : 'mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-700';
+    }
+
+    function readRowInputs(rowEl: HTMLElement): Record<string, string> {
+      const data: Record<string, string> = {};
+      rowEl.querySelectorAll<HTMLInputElement>('[data-field]').forEach((input) => {
+        const key = input.dataset.field;
+        if (key) data[key] = input.value;
+      });
+      return data;
+    }
+
+    async function postJson(url: string, payload: unknown) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        throw new Error('Unauthorized');
+      }
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Permintaan gagal.');
+      }
+      return data;
+    }
+
+    // --- IMAGES PANEL ---
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-section-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-slot-card]');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.sectionFilter || 'Semua';
+        filterButtons.forEach((other) => {
+          const active = other === btn;
+          other.className = active
+            ? 'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-[#00a39d] text-white'
+            : 'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100';
+        });
+
+        cards.forEach((card) => {
+          const section = card.dataset.slotSection || '';
+          card.classList.toggle('hidden', selected !== 'Semua' && section !== selected);
+        });
+      });
+    });
+
+    function showCardFeedback(card: HTMLElement, message: string, isError: boolean) {
+      const box = card.querySelector<HTMLElement>('[data-feedback]');
+      if (!box) return;
+      box.textContent = message;
+      box.className = isError
+        ? 'rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 border border-red-200'
+        : 'rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 border border-emerald-200';
+    }
+
+    function updateCardFromItem(
+      card: HTMLElement,
+      item: { imageUrl: string; altText: string; isCustomized: boolean },
+    ) {
+      const preview = card.querySelector<HTMLImageElement>('[data-preview-img]');
+      const altInput = card.querySelector<HTMLInputElement>('[data-alt-input]');
+      const fileInput = card.querySelector<HTMLInputElement>('[data-file-input]');
+      const badge = card.querySelector<HTMLElement>('[data-status-badge]');
+      const resetBtn = card.querySelector<HTMLButtonElement>('[data-reset-btn]');
+
+      if (preview) {
+        preview.src = item.imageUrl;
+        preview.alt = item.altText;
+      }
+      if (altInput) altInput.value = item.altText;
+      if (fileInput) fileInput.value = '';
+      if (badge) {
+        badge.textContent = item.isCustomized ? 'Custom' : 'Bawaan';
+        badge.className = item.isCustomized
+          ? 'absolute top-3 right-3 rounded-full px-2.5 py-1 text-[11px] font-semibold bg-[#f8ad3c] text-slate-900'
+          : 'absolute top-3 right-3 rounded-full px-2.5 py-1 text-[11px] font-semibold bg-white/90 text-slate-700';
+      }
+      if (resetBtn) {
+        resetBtn.disabled = !item.isCustomized;
+      }
+    }
+
+    cards.forEach((card) => {
+      const form = card.querySelector<HTMLFormElement>('[data-slot-form]');
+      const fileInput = card.querySelector<HTMLInputElement>('[data-file-input]');
+      const preview = card.querySelector<HTMLImageElement>('[data-preview-img]');
+      const saveBtn = card.querySelector<HTMLButtonElement>('[data-save-btn]');
+      const resetBtn = card.querySelector<HTMLButtonElement>('[data-reset-btn]');
+      const slotKey = card.dataset.slotCard || '';
+
+      let objectUrl: string | null = null;
+
+      fileInput?.addEventListener('change', () => {
+        if (objectUrl) {
+          URL.revokeObjectURL(objectUrl);
+          objectUrl = null;
+        }
+        const file = fileInput.files?.[0];
+        if (file && preview) {
+          objectUrl = URL.createObjectURL(file);
+          preview.src = objectUrl;
+        }
+      });
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!saveBtn) return;
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Menyimpan...';
+
+        try {
+          const formData = new FormData(form);
+          formData.set('action', 'update');
+
+          const res = await fetch('/api/admin/images', {
+            method: 'POST',
+            body: formData,
+          });
+          const data = await res.json();
+
+          if (res.status === 401) {
+            window.location.href = '/admin/login';
+            return;
+          }
+
+          if (!res.ok || !data.ok) {
+            showCardFeedback(card, data.error || 'Gagal menyimpan perubahan.', true);
+          } else {
+            updateCardFromItem(card, data.item);
+            showCardFeedback(card, data.message || 'Berhasil diperbarui.', false);
+          }
+        } catch {
+          showCardFeedback(card, 'Gagal menghubungi server.', true);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Simpan Perubahan';
+        }
+      });
+
+      resetBtn?.addEventListener('click', async () => {
+        if (!window.confirm('Kembalikan gambar ini ke gambar bawaan?')) return;
+        resetBtn.disabled = true;
+        resetBtn.textContent = '...';
+
+        try {
+          const formData = new FormData();
+          formData.set('slotKey', slotKey);
+          formData.set('action', 'reset');
+
+          const res = await fetch('/api/admin/images', {
+            method: 'POST',
+            body: formData,
+          });
+          const data = await res.json();
+
+          if (res.status === 401) {
+            window.location.href = '/admin/login';
+            return;
+          }
+
+          if (!res.ok || !data.ok) {
+            showCardFeedback(card, data.error || 'Gagal mereset gambar.', true);
+            resetBtn.disabled = false;
+          } else {
+            updateCardFromItem(card, data.item);
+            showCardFeedback(card, data.message || 'Gambar dikembalikan ke bawaan.', false);
+          }
+        } catch {
+          showCardFeedback(card, 'Gagal menghubungi server.', true);
+          resetBtn.disabled = false;
+        } finally {
+          resetBtn.textContent = 'Reset';
+        }
+      });
+    });
+
+    // --- CALENDAR PANEL ---
+    const calTbody = document.getElementById('calendar-tbody');
+    const calFeedback = document.getElementById('calendar-feedback');
+    const calAddBtn = document.getElementById('calendar-add-btn');
+    const calResetBtn = document.getElementById('calendar-reset-btn');
+
+    function createCalendarRowElement(row: {
+      id?: number;
+      sortOrder: number;
+      tahap: string;
+      periode: string;
+      seleksi: string;
+      pengumuman: string;
+      laporDiri: string;
+    }) {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-cal-row', '');
+      if (row.id) tr.setAttribute('data-cal-id', String(row.id));
+      tr.className = 'hover:bg-slate-50/70';
+
+      const makeInput = (field: string, value: string | number, type = 'text', cls = 'w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none') => {
+        const td = document.createElement('td');
+        td.className = 'px-2 py-2.5';
+        const input = document.createElement('input');
+        input.setAttribute('data-field', field);
+        input.type = type;
+        input.value = String(value);
+        input.className = cls;
+        td.appendChild(input);
+        return td;
+      };
+
+      tr.appendChild(makeInput('sortOrder', row.sortOrder, 'number', 'w-14 rounded-md border border-slate-300 px-2 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none'));
+      tr.appendChild(makeInput('tahap', row.tahap));
+      tr.appendChild(makeInput('periode', row.periode));
+      tr.appendChild(makeInput('seleksi', row.seleksi));
+      tr.appendChild(makeInput('pengumuman', row.pengumuman));
+      tr.appendChild(makeInput('laporDiri', row.laporDiri));
+
+      const actionTd = document.createElement('td');
+      actionTd.className = 'px-2 py-2.5 text-right whitespace-nowrap';
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.setAttribute('data-cal-save', '');
+      saveBtn.className = 'cursor-pointer rounded-md bg-[#00a39d] px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#008e89] disabled:opacity-50';
+      saveBtn.textContent = 'Simpan';
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.setAttribute('data-cal-delete', '');
+      delBtn.className = 'ml-1 cursor-pointer rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-50';
+      delBtn.textContent = 'Hapus';
+
+      actionTd.appendChild(saveBtn);
+      actionTd.appendChild(delBtn);
+      tr.appendChild(actionTd);
+      bindCalendarRow(tr);
+      return tr;
+    }
+
+    function bindCalendarRow(rowEl: HTMLElement) {
+      const saveBtn = rowEl.querySelector<HTMLButtonElement>('[data-cal-save]');
+      const delBtn = rowEl.querySelector<HTMLButtonElement>('[data-cal-delete]');
+
+      saveBtn?.addEventListener('click', async () => {
+        const idAttr = rowEl.getAttribute('data-cal-id');
+        const values = readRowInputs(rowEl);
+        saveBtn.disabled = true;
+        saveBtn.textContent = '...';
+
+        try {
+          const payload = idAttr
+            ? { action: 'update', id: Number(idAttr), ...values, sortOrder: Number(values.sortOrder || 0) }
+            : { action: 'create', ...values, sortOrder: Number(values.sortOrder || 0) };
+          const data = await postJson('/api/admin/calendar', payload);
+          if (data.row?.id) {
+            rowEl.setAttribute('data-cal-id', String(data.row.id));
+          }
+          showBanner(calFeedback, data.message || 'Baris kalender disimpan.', false);
+        } catch (err) {
+          showBanner(calFeedback, err instanceof Error ? err.message : 'Gagal menyimpan.', true);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Simpan';
+        }
+      });
+
+      delBtn?.addEventListener('click', async () => {
+        const idAttr = rowEl.getAttribute('data-cal-id');
+        if (!idAttr) {
+          rowEl.remove();
+          return;
+        }
+        if (!window.confirm('Hapus baris kalender ini?')) return;
+        delBtn.disabled = true;
+
+        try {
+          const data = await postJson('/api/admin/calendar', { action: 'delete', id: Number(idAttr) });
+          rowEl.remove();
+          showBanner(calFeedback, data.message || 'Baris kalender dihapus.', false);
+        } catch (err) {
+          showBanner(calFeedback, err instanceof Error ? err.message : 'Gagal menghapus.', true);
+          delBtn.disabled = false;
+        }
+      });
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-cal-row]').forEach(bindCalendarRow);
+
+    calAddBtn?.addEventListener('click', () => {
+      if (!calTbody) return;
+      const nextOrder = calTbody.querySelectorAll('[data-cal-row]').length + 1;
+      const tr = createCalendarRowElement({
+        sortOrder: nextOrder,
+        tahap: '',
+        periode: '',
+        seleksi: '',
+        pengumuman: '',
+        laporDiri: '',
+      });
+      calTbody.appendChild(tr);
+      tr.querySelector<HTMLInputElement>('[data-field="tahap"]')?.focus();
+    });
+
+    calResetBtn?.addEventListener('click', async () => {
+      if (!window.confirm('Kembalikan seluruh baris tabel kalender ke data bawaan?')) return;
+      try {
+        const data = await postJson('/api/admin/calendar', { action: 'reset' });
+        if (calTbody && Array.isArray(data.rows)) {
+          calTbody.innerHTML = '';
+          for (const row of data.rows) {
+            calTbody.appendChild(createCalendarRowElement(row));
+          }
+        }
+        showBanner(calFeedback, data.message || 'Kalender dikembalikan ke bawaan.', false);
+      } catch (err) {
+        showBanner(calFeedback, err instanceof Error ? err.message : 'Gagal mereset kalender.', true);
+      }
+    });
+
+    // --- FEES PANEL ---
+    const feeAdminTabs = document.querySelectorAll<HTMLButtonElement>('[data-fee-admin-tab]');
+    const feeAdminPanels = document.querySelectorAll<HTMLElement>('[data-fee-admin-panel]');
+    const feesFeedback = document.getElementById('fees-feedback');
+    const feesResetBtn = document.getElementById('fees-reset-btn');
+
+    feeAdminTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const pkgId = tab.dataset.feeAdminTab || '';
+        feeAdminTabs.forEach((other) => {
+          const active = other === tab;
+          other.className = active
+            ? 'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-[#00a39d] text-white'
+            : 'cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        feeAdminPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.dataset.feeAdminPanel !== pkgId);
+        });
+      });
+    });
+
+    function parseIdNumber(raw: string): number {
+      const digits = raw.replace(/[^\d]/g, '');
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatIdNumber(num: number): string {
+      return num === 0 ? '0' : new Intl.NumberFormat('id-ID').format(num);
+    }
+
+    function createFeeRowElement(pkgId: string, row: {
+      id?: number;
+      sortOrder: number;
+      kategori: string;
+      formTes: string;
+      dspp: string;
+      ipp: string;
+      seragam: string;
+      buku: string;
+      kegiatan: string;
+      total: string;
+    }) {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-fee-row', '');
+      tr.setAttribute('data-fee-pkg', pkgId);
+      if (row.id) tr.setAttribute('data-fee-id', String(row.id));
+      tr.className = 'hover:bg-slate-50/70';
+
+      const fields: Array<{ key: string; val: string | number; type?: string; cls: string }> = [
+        { key: 'sortOrder', val: row.sortOrder, type: 'number', cls: 'w-12 rounded-md border border-slate-300 px-1.5 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'kategori', val: row.kategori, cls: 'w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'formTes', val: row.formTes, cls: 'w-20 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'dspp', val: row.dspp, cls: 'w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'ipp', val: row.ipp, cls: 'w-20 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'seragam', val: row.seragam, cls: 'w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'buku', val: row.buku, cls: 'w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'kegiatan', val: row.kegiatan, cls: 'w-24 rounded-md border border-slate-300 px-2 py-1.5 text-right text-xs focus:border-[#00a39d] focus:outline-none' },
+        { key: 'total', val: row.total, cls: 'w-24 rounded-md border border-[#00a39d]/40 bg-[#f0fdfa] px-2 py-1.5 text-right text-xs font-bold focus:border-[#00a39d] focus:outline-none' },
+      ];
+
+      for (const f of fields) {
+        const td = document.createElement('td');
+        td.className = 'px-1.5 py-2';
+        const input = document.createElement('input');
+        input.setAttribute('data-field', f.key);
+        input.type = f.type || 'text';
+        input.value = String(f.val);
+        input.className = f.cls;
+        td.appendChild(input);
+        tr.appendChild(td);
+      }
+
+      const actionTd = document.createElement('td');
+      actionTd.className = 'px-1.5 py-2 text-right whitespace-nowrap';
+
+      const calcBtn = document.createElement('button');
+      calcBtn.type = 'button';
+      calcBtn.setAttribute('data-fee-calc', '');
+      calcBtn.className = 'cursor-pointer rounded-md border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100';
+      calcBtn.textContent = 'Hitung';
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.setAttribute('data-fee-save', '');
+      saveBtn.className = 'ml-1 cursor-pointer rounded-md bg-[#00a39d] px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#008e89] disabled:opacity-50';
+      saveBtn.textContent = 'Simpan';
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.setAttribute('data-fee-delete', '');
+      delBtn.className = 'ml-1 cursor-pointer rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-50';
+      delBtn.textContent = 'Hapus';
+
+      actionTd.appendChild(calcBtn);
+      actionTd.appendChild(saveBtn);
+      actionTd.appendChild(delBtn);
+      tr.appendChild(actionTd);
+      bindFeeRow(tr);
+      return tr;
+    }
+
+    function bindFeeRow(rowEl: HTMLElement) {
+      const calcBtn = rowEl.querySelector<HTMLButtonElement>('[data-fee-calc]');
+      const saveBtn = rowEl.querySelector<HTMLButtonElement>('[data-fee-save]');
+      const delBtn = rowEl.querySelector<HTMLButtonElement>('[data-fee-delete]');
+
+      calcBtn?.addEventListener('click', () => {
+        const values = readRowInputs(rowEl);
+        const sum =
+          parseIdNumber(values.formTes || '0') +
+          parseIdNumber(values.dspp || '0') +
+          parseIdNumber(values.ipp || '0') +
+          parseIdNumber(values.seragam || '0') +
+          parseIdNumber(values.buku || '0') +
+          parseIdNumber(values.kegiatan || '0');
+        const totalInput = rowEl.querySelector<HTMLInputElement>('[data-field="total"]');
+        if (totalInput) totalInput.value = formatIdNumber(sum);
+      });
+
+      saveBtn?.addEventListener('click', async () => {
+        const idAttr = rowEl.getAttribute('data-fee-id');
+        const packageId = rowEl.getAttribute('data-fee-pkg') || '';
+        const values = readRowInputs(rowEl);
+        saveBtn.disabled = true;
+        saveBtn.textContent = '...';
+
+        try {
+          const payload = idAttr
+            ? { action: 'update_row', id: Number(idAttr), packageId, ...values, sortOrder: Number(values.sortOrder || 0) }
+            : { action: 'create_row', packageId, ...values, sortOrder: Number(values.sortOrder || 0) };
+          const data = await postJson('/api/admin/fees', payload);
+          if (data.row?.id) {
+            rowEl.setAttribute('data-fee-id', String(data.row.id));
+          }
+          showBanner(feesFeedback, data.message || 'Baris biaya disimpan.', false);
+        } catch (err) {
+          showBanner(feesFeedback, err instanceof Error ? err.message : 'Gagal menyimpan.', true);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Simpan';
+        }
+      });
+
+      delBtn?.addEventListener('click', async () => {
+        const idAttr = rowEl.getAttribute('data-fee-id');
+        if (!idAttr) {
+          rowEl.remove();
+          return;
+        }
+        if (!window.confirm('Hapus kategori biaya ini?')) return;
+        delBtn.disabled = true;
+
+        try {
+          const data = await postJson('/api/admin/fees', { action: 'delete_row', id: Number(idAttr) });
+          rowEl.remove();
+          showBanner(feesFeedback, data.message || 'Kategori biaya dihapus.', false);
+        } catch (err) {
+          showBanner(feesFeedback, err instanceof Error ? err.message : 'Gagal menghapus.', true);
+          delBtn.disabled = false;
+        }
+      });
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-fee-row]').forEach(bindFeeRow);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-fee-save-title]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const packageId = btn.dataset.feeSaveTitle || '';
+        const input = document.querySelector<HTMLInputElement>(`[data-fee-title-input="${packageId}"]`);
+        if (!input) return;
+        btn.disabled = true;
+        try {
+          const data = await postJson('/api/admin/fees', {
+            action: 'update_package',
+            packageId,
+            title: input.value,
+          });
+          showBanner(feesFeedback, data.message || 'Judul paket disimpan.', false);
+        } catch (err) {
+          showBanner(feesFeedback, err instanceof Error ? err.message : 'Gagal menyimpan judul.', true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-fee-add-row]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pkgId = btn.dataset.feeAddRow || '';
+        const tbody = document.querySelector<HTMLElement>(`[data-fee-tbody="${pkgId}"]`);
+        if (!tbody) return;
+        const nextOrder = tbody.querySelectorAll('[data-fee-row]').length + 1;
+        const tr = createFeeRowElement(pkgId, {
+          sortOrder: nextOrder,
+          kategori: '',
+          formTes: '0',
+          dspp: '0',
+          ipp: '0',
+          seragam: '0',
+          buku: '0',
+          kegiatan: '0',
+          total: '0',
+        });
+        tbody.appendChild(tr);
+        tr.querySelector<HTMLInputElement>('[data-field="kategori"]')?.focus();
+      });
+    });
+
+    feesResetBtn?.addEventListener('click', async () => {
+      if (!window.confirm('Kembalikan seluruh tabel biaya (KB, TK A, TK B, MI) ke data bawaan?')) return;
+      try {
+        const data = await postJson('/api/admin/fees', { action: 'reset' });
+        if (Array.isArray(data.packages)) {
+          for (const pkg of data.packages) {
+            const titleInput = document.querySelector<HTMLInputElement>(`[data-fee-title-input="${pkg.id}"]`);
+            if (titleInput) titleInput.value = pkg.title;
+            const tbody = document.querySelector<HTMLElement>(`[data-fee-tbody="${pkg.id}"]`);
+            if (tbody && Array.isArray(pkg.rows)) {
+              tbody.innerHTML = '';
+              for (const row of pkg.rows) {
+                tbody.appendChild(createFeeRowElement(pkg.id, row));
+              }
+            }
+          }
+        }
+        showBanner(feesFeedback, data.message || 'Semua tabel biaya dikembalikan ke bawaan.', false);
+      } catch (err) {
+        showBanner(feesFeedback, err instanceof Error ? err.message : 'Gagal mereset biaya.', true);
+      }
+    });
+  </script>
+</Layout>

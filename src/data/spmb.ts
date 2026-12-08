@@ -4,6 +4,7 @@ export interface FeatureItem {
 }
 
 export interface ProgramLevelItem {
+  slotKey?: string;
   title: string;
   description: string;
   image: string;
@@ -12,6 +13,7 @@ export interface ProgramLevelItem {
 }
 
 export interface GalleryItem {
+  slotKey?: string;
   src: string;
   alt: string;
   wrapperClass: string;
@@ -94,6 +96,7 @@ export const whyChooseFeatures: FeatureItem[] = [
 
 export const programLevels: ProgramLevelItem[] = [
   {
+    slotKey: 'program_kb',
     title: 'Kelompok Bermain',
     description:
       'Menghadirkan pengalaman belajar sambil bermain yang aman dan ceria. Fokus pada stimulasi motorik, kemandirian awal, serta pembiasaan doa dan adab Islami sejak dini.',
@@ -101,6 +104,7 @@ export const programLevels: ProgramLevelItem[] = [
     pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
   },
   {
+    slotKey: 'program_tka',
     title: 'TK A',
     description:
       'Mengasah rasa ingin tahu, kreativitas, dan kemampuan bersosialisasi anak. Pembelajaran memadukan pengenalan dasar literasi-numerasi dengan hafalan surat pendek serta akhlak mulia.',
@@ -108,6 +112,7 @@ export const programLevels: ProgramLevelItem[] = [
     pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
   },
   {
+    slotKey: 'program_tkb',
     title: 'TK B',
     description:
       'Mematangkan kesiapan akademik, kemandirian, dan kepercayaan diri sebelum masuk sekolah dasar. Anak dibimbing menguasai calistung dasar, bacaan Al-Qur’an, serta pembiasaan ibadah harian.',
@@ -115,6 +120,7 @@ export const programLevels: ProgramLevelItem[] = [
     pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
   },
   {
+    slotKey: 'program_mi',
     title: 'MI',
     description:
       'Pendidikan dasar yang memadukan kurikulum umum dan nilai keislaman secara seimbang. Berfokus pada penguasaan baca tulis Al-Qur’an, fondasi akademik kuat, serta karakter disiplin dan santun.',
@@ -126,18 +132,21 @@ export const programLevels: ProgramLevelItem[] = [
 
 export const galleryTopRow: GalleryItem[] = [
   {
+    slotKey: 'gallery_top_1',
     src: '/assets/gallery-top-1.webp',
     alt: 'Aktivitas belajar siswa Al-Jairy 1',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
+    slotKey: 'gallery_top_2',
     src: '/assets/gallery-top-2.webp',
     alt: 'Aktivitas belajar siswa Al-Jairy 2',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
+    slotKey: 'gallery_top_3',
     src: '/assets/gallery-top-3.webp',
     alt: 'Kegiatan ekstrakurikuler tari siswa Al-Jairy',
     wrapperClass: 'md:flex-1',
@@ -147,18 +156,21 @@ export const galleryTopRow: GalleryItem[] = [
 
 export const galleryBottomRow: GalleryItem[] = [
   {
+    slotKey: 'gallery_bottom_1',
     src: '/assets/gallery-bottom-1.webp',
     alt: 'Aktivitas siswa Al-Jairy 4',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
+    slotKey: 'gallery_bottom_2',
     src: '/assets/gallery-bottom-2.webp',
     alt: 'Aktivitas siswa Al-Jairy 5',
     wrapperClass: 'md:flex-1',
     imgClass: 'h-full w-full object-cover',
   },
   {
+    slotKey: 'gallery_bottom_3',
     src: '/assets/gallery-bottom-3.webp',
     alt: 'Kebersamaan siswa Al-Jairy',
     wrapperClass: 'md:w-[640px] md:shrink-0',

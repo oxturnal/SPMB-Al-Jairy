@@ -5,11 +5,15 @@ import { siteConfig } from '../data/spmb';
 interface Props {
   title?: string;
   description?: string;
+  heroBannerUrl?: string;
+  enableAnimations?: boolean;
 }
 
 const {
   title = siteConfig.title,
   description = siteConfig.description,
+  heroBannerUrl = '/assets/hero-banner.webp',
+  enableAnimations = true,
 } = Astro.props;
 ---
 
@@ -20,7 +24,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="image" href="/assets/hero-banner.webp" fetchpriority="high" />
+    {heroBannerUrl && <link rel="preload" as="image" href={heroBannerUrl} fetchpriority="high" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -37,9 +41,13 @@ const {
       Lewati ke konten utama
     </a>
     <slot />
-    <script>
-      import { initAnimations } from '../scripts/animations';
-      initAnimations();
-    </script>
+    {
+      enableAnimations && (
+        <script>
+          import { initAnimations } from '../scripts/animations';
+          initAnimations();
+        </script>
+      )
+    }
   </body>
 </html>

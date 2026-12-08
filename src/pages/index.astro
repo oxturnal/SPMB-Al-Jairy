@@ -12,19 +12,28 @@ import FeeSection from '../components/FeeSection.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { getSiteImageMap } from '../lib/images';
+import { getFeePackages, getRegistrationCalendar } from '../lib/tables';
+
+const [imageMap, { rows: calendarRows }, { packages: feePackages }] = await Promise.all([
+  getSiteImageMap(),
+  getRegistrationCalendar(),
+  getFeePackages(),
+]);
+const heroBanner = imageMap.hero_banner;
 ---
 
-<Layout>
+<Layout heroBannerUrl={heroBanner?.url}>
   <Navbar />
   <main id="main-content">
-    <Hero />
+    <Hero bannerSrc={heroBanner?.url} bannerAlt={heroBanner?.alt} />
     <WhyChoose />
-    <Programs />
-    <ActivityGallery />
+    <Programs imageMap={imageMap} />
+    <ActivityGallery imageMap={imageMap} />
     <CtaBanner lines={['Tumbuh Bersama Al-Jairy']} />
     <AdmissionPaths />
-    <RegistrationFlow />
-    <FeeSection />
+    <RegistrationFlow calendarRows={calendarRows} />
+    <FeeSection packages={feePackages} />
     <CtaBanner lines={['Membangun Akhlak,', 'Mengembangkan Potensi']} />
     <Faq />
   </main>
