@@ -98,21 +98,21 @@ export const programLevels: ProgramLevelItem[] = [
     description:
       'Menghadirkan pengalaman belajar sambil bermain yang aman dan ceria. Fokus pada stimulasi motorik, kemandirian awal, serta pembiasaan doa dan adab Islami sejak dini.',
     image: '/assets/program-kb.webp',
-    pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
+    pdfUrl: 'https://drive.google.com/file/d/1UVui2AmO4zkn2iR6JW-J-FV5LGngpdFP/view?usp=sharing',
   },
   {
     title: 'TK A',
     description:
       'Mengasah rasa ingin tahu, kreativitas, dan kemampuan bersosialisasi anak. Pembelajaran memadukan pengenalan dasar literasi-numerasi dengan hafalan surat pendek serta akhlak mulia.',
     image: '/assets/program-tka.webp',
-    pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
+    pdfUrl: 'https://drive.google.com/file/d/148SZhaQcU0YT2nAlKMm9oTYCiIYkNase/view?usp=sharing',
   },
   {
     title: 'TK B',
     description:
       'Mematangkan kesiapan akademik, kemandirian, dan kepercayaan diri sebelum masuk sekolah dasar. Anak dibimbing menguasai calistung dasar, bacaan Al-Qur’an, serta pembiasaan ibadah harian.',
     image: '/assets/program-tkb.webp',
-    pdfUrl: 'https://drive.google.com/file/d/163T8keJqCRId8-FC6iawyQX0cJ7wLZ9u/view?usp=sharing',
+    pdfUrl: 'https://drive.google.com/file/d/1_AYxl6B8ckYjybh8Zs21vb3_34pSIJGe/view?usp=sharing',
   },
   {
     title: 'MI',
@@ -120,7 +120,7 @@ export const programLevels: ProgramLevelItem[] = [
       'Pendidikan dasar yang memadukan kurikulum umum dan nilai keislaman secara seimbang. Berfokus pada penguasaan baca tulis Al-Qur’an, fondasi akademik kuat, serta karakter disiplin dan santun.',
     image: '/assets/program-mi.webp',
     imageClass: 'object-cover object-center',
-    pdfUrl: 'https://drive.google.com/file/d/1VIS85DMv5nN6s12tlLtIzwkkA-ZvWUUB/view?usp=sharing',
+    pdfUrl: 'https://drive.google.com/file/d/1MjdEDF7-toimEr_EUKbS5SZD-xT91gao/view?usp=sharing',
   },
 ];
 
