@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../data/spmb';
+import { siteConfig } from "../data/spmb";
 ---
 
 <footer class="w-full bg-[#00a39d] text-white" data-gsap-group>
@@ -22,7 +22,9 @@ import { siteConfig } from '../data/spmb';
           {siteConfig.schoolFullName}
         </h2>
         <div class="font-poppins text-[11px] font-normal leading-[17px]">
-          {siteConfig.addressLines.map((line) => <p>{line}</p>)}
+          {siteConfig.addressLines.map((line) => (
+            <p>{line}</p>
+          ))}
         </div>
         <a
           href={siteConfig.mapsUrl}
@@ -31,7 +33,13 @@ import { siteConfig } from '../data/spmb';
           class="inline-flex items-center gap-1.5 pt-1 text-[11px] font-semibold leading-[16px] text-white transition hover:underline"
         >
           <span>Lihat alamat di peta</span>
-          <img src="/assets/icon-chevron-right-white.svg" alt="" class="h-4 w-4" width="16" height="16" />
+          <img
+            src="/assets/icon-chevron-right-white.svg"
+            alt=""
+            class="h-4 w-4"
+            width="16"
+            height="16"
+          />
         </a>
       </div>
     </div>
@@ -39,7 +47,9 @@ import { siteConfig } from '../data/spmb';
     <!-- Row 2: Jam Operasional & Informasi Konsultasi -->
     <div data-gsap-item class="grid grid-cols-2 items-start gap-4">
       <div class="flex flex-col items-start gap-2.5">
-        <h2 class="text-[13px] font-semibold leading-[20px]">Jam Operasional</h2>
+        <h2 class="text-[13px] font-semibold leading-[20px]">
+          Jam Operasional
+        </h2>
         <div class="flex flex-col gap-2 font-poppins text-[10.5px] leading-[18px] whitespace-nowrap">
           <p>Senin - Jumat • 07:00 - 16:00</p>
           <p>Sabtu - Minggu • Libur</p>
@@ -47,9 +57,17 @@ import { siteConfig } from '../data/spmb';
       </div>
 
       <div class="flex flex-col items-start gap-2.5">
-        <h2 class="text-[13px] font-semibold leading-[20px]">Informasi &amp; Konsultasi</h2>
+        <h2 class="text-[13px] font-semibold leading-[20px]">
+          Informasi &amp; Konsultasi
+        </h2>
         <div class="flex items-center gap-2 font-poppins text-[10.5px] leading-[17px]">
-          <img src="/assets/icon-phone.svg" alt="" class="h-4 w-4 shrink-0" width="16" height="16" />
+          <img
+            src="/assets/icon-phone.svg"
+            alt=""
+            class="h-4 w-4 shrink-0"
+            width="16"
+            height="16"
+          />
           <div>
             <p>KB/TK: {siteConfig.contacts.kbtk}</p>
             <p>MI: {siteConfig.contacts.mi}</p>
@@ -59,7 +77,13 @@ import { siteConfig } from '../data/spmb';
           href={`mailto:${siteConfig.email}`}
           class="flex items-center gap-2 font-poppins text-[10.5px] leading-[17px] whitespace-nowrap transition hover:underline"
         >
-          <img src="/assets/icon-email.svg" alt="" class="h-4 w-4 shrink-0" width="16" height="16" />
+          <img
+            src="/assets/icon-email.svg"
+            alt=""
+            class="h-4 w-4 shrink-0"
+            width="16"
+            height="16"
+          />
           <span>{siteConfig.email}</span>
         </a>
       </div>
@@ -75,11 +99,14 @@ import { siteConfig } from '../data/spmb';
           aria-label="Instagram Al-Jairy"
           class="transition hover:opacity-80"
         >
-          <img src="/assets/icon-social-ig.svg" alt="Instagram" class="h-5 w-5" width="20" height="20" />
+          <img
+            src="/assets/icon-social-ig.svg"
+            alt="Instagram"
+            class="h-5 w-5"
+            width="20"
+            height="20"
+          />
         </a>
-        <span aria-label="Facebook Al-Jairy" class="opacity-90">
-          <img src="/assets/icon-social-fb.svg" alt="Facebook" class="h-5 w-5" width="20" height="20" />
-        </span>
         <a
           href={siteConfig.tiktokUrl}
           target="_blank"
@@ -87,7 +114,28 @@ import { siteConfig } from '../data/spmb';
           aria-label="TikTok Al-Jairy"
           class="transition hover:opacity-80"
         >
-          <img src="/assets/icon-social-tiktok.svg" alt="TikTok" class="h-5 w-5" width="20" height="20" />
+          <img
+            src="/assets/icon-social-fb.svg"
+            alt="Facebook"
+            class="h-5 w-5"
+            width="20"
+            height="20"
+          />
+        </a>
+        <a
+          href={siteConfig.tiktokUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok Al-Jairy"
+          class="transition hover:opacity-80"
+        >
+          <img
+            src="/assets/icon-social-tiktok.svg"
+            alt="TikTok"
+            class="h-5 w-5"
+            width="20"
+            height="20"
+          />
         </a>
         <a
           href={siteConfig.youtubeUrl}
@@ -96,7 +144,13 @@ import { siteConfig } from '../data/spmb';
           aria-label="YouTube Al-Jairy"
           class="transition hover:opacity-80"
         >
-          <img src="/assets/icon-social-youtube.svg" alt="YouTube" class="h-5 w-5" width="20" height="20" />
+          <img
+            src="/assets/icon-social-youtube.svg"
+            alt="YouTube"
+            class="h-5 w-5"
+            width="20"
+            height="20"
+          />
         </a>
       </div>
 
@@ -110,12 +164,17 @@ import { siteConfig } from '../data/spmb';
   <div class="hidden md:block">
     <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 border-b border-white/55 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4 md:px-20">
       <!-- Alamat -->
-      <div data-gsap-item class="flex flex-col items-start gap-4 lg:max-w-[309px]">
+      <div
+        data-gsap-item
+        class="flex flex-col items-start gap-4 lg:max-w-[309px]"
+      >
         <h2 class="font-poppins text-[20px] font-bold leading-[30px]">
           {siteConfig.schoolFullName}
         </h2>
         <div class="font-poppins text-[16px] font-normal leading-[25px] tracking-[0.32px]">
-          {siteConfig.addressLines.map((line) => <p>{line}</p>)}
+          {siteConfig.addressLines.map((line) => (
+            <p>{line}</p>
+          ))}
         </div>
         <a
           href={siteConfig.mapsUrl}
@@ -124,13 +183,21 @@ import { siteConfig } from '../data/spmb';
           class="inline-flex items-center gap-2 py-2 text-[14px] font-semibold leading-[20px] text-white transition hover:underline"
         >
           <span>Lihat alamat di peta</span>
-          <img src="/assets/icon-chevron-right-white.svg" alt="" class="h-6 w-6" width="24" height="24" />
+          <img
+            src="/assets/icon-chevron-right-white.svg"
+            alt=""
+            class="h-6 w-6"
+            width="24"
+            height="24"
+          />
         </a>
       </div>
 
       <!-- Jam Operasional -->
       <div data-gsap-item class="flex flex-col items-start gap-4">
-        <h2 class="text-[20px] font-semibold leading-[30px]">Jam Operasional</h2>
+        <h2 class="text-[20px] font-semibold leading-[30px]">
+          Jam Operasional
+        </h2>
         <div class="flex flex-col gap-4 font-poppins text-[14px] tracking-[0.28px]">
           <div class="flex items-center gap-4">
             <span class="w-[113px]">Senin - Jumat</span>
@@ -147,9 +214,17 @@ import { siteConfig } from '../data/spmb';
 
       <!-- Informasi & Konsultasi -->
       <div data-gsap-item class="flex flex-col items-start gap-4">
-        <h2 class="text-[20px] font-semibold leading-[30px]">Informasi &amp; Konsultasi</h2>
+        <h2 class="text-[20px] font-semibold leading-[30px]">
+          Informasi &amp; Konsultasi
+        </h2>
         <div class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px]">
-          <img src="/assets/icon-phone.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
+          <img
+            src="/assets/icon-phone.svg"
+            alt=""
+            class="h-6 w-6 shrink-0"
+            width="24"
+            height="24"
+          />
           <div>
             <p>KB/TK: {siteConfig.contacts.kbtk}</p>
             <p>MI: {siteConfig.contacts.mi}</p>
@@ -159,7 +234,13 @@ import { siteConfig } from '../data/spmb';
           href={`mailto:${siteConfig.email}`}
           class="flex items-center gap-3 font-poppins text-[14px] tracking-[0.28px] transition hover:underline"
         >
-          <img src="/assets/icon-email.svg" alt="" class="h-6 w-6 shrink-0" width="24" height="24" />
+          <img
+            src="/assets/icon-email.svg"
+            alt=""
+            class="h-6 w-6 shrink-0"
+            width="24"
+            height="24"
+          />
           <span>{siteConfig.email}</span>
         </a>
       </div>
@@ -175,10 +256,22 @@ import { siteConfig } from '../data/spmb';
             aria-label="Instagram Al-Jairy"
             class="transition hover:opacity-80"
           >
-            <img src="/assets/icon-social-ig.svg" alt="Instagram" class="h-6 w-6" width="24" height="24" />
+            <img
+              src="/assets/icon-social-ig.svg"
+              alt="Instagram"
+              class="h-6 w-6"
+              width="24"
+              height="24"
+            />
           </a>
           <span aria-label="Facebook Al-Jairy" class="opacity-90">
-            <img src="/assets/icon-social-fb.svg" alt="Facebook" class="h-6 w-6" width="24" height="24" />
+            <img
+              src="/assets/icon-social-fb.svg"
+              alt="Facebook"
+              class="h-6 w-6"
+              width="24"
+              height="24"
+            />
           </span>
           <a
             href={siteConfig.tiktokUrl}
@@ -187,7 +280,13 @@ import { siteConfig } from '../data/spmb';
             aria-label="TikTok Al-Jairy"
             class="transition hover:opacity-80"
           >
-            <img src="/assets/icon-social-tiktok.svg" alt="TikTok" class="h-6 w-6" width="24" height="24" />
+            <img
+              src="/assets/icon-social-tiktok.svg"
+              alt="TikTok"
+              class="h-6 w-6"
+              width="24"
+              height="24"
+            />
           </a>
           <a
             href={siteConfig.youtubeUrl}
@@ -196,7 +295,13 @@ import { siteConfig } from '../data/spmb';
             aria-label="YouTube Al-Jairy"
             class="transition hover:opacity-80"
           >
-            <img src="/assets/icon-social-youtube.svg" alt="YouTube" class="h-6 w-6" width="24" height="24" />
+            <img
+              src="/assets/icon-social-youtube.svg"
+              alt="YouTube"
+              class="h-6 w-6"
+              width="24"
+              height="24"
+            />
           </a>
         </div>
       </div>
