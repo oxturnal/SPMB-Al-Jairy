@@ -71,7 +71,7 @@ export const siteConfig = {
   whatsappUrl: 'https://wa.me/6285117517244',
   instagramUrl: 'https://www.instagram.com/aljairy.official/',
   tiktokUrl: 'https://www.tiktok.com/@aljairy.official',
-  youtubeUrl: 'https://www.youtube.com/@YayasanPontrenModernAl-Jairy',
+  youtubeUrl: 'https://www.youtube.com/@aljairy.official',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Jl.+H.+Jairi+RT+01+RW+02+Rawa+Buaya+Cengkareng+Jakarta+Barat+11740',
   email: 'aljairy.official@gmail.com',
