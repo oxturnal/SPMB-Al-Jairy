@@ -64,7 +64,7 @@ export const siteConfig = {
   brandName: 'Al-Jairy',
   schoolFullName: 'Al-Jairy Islamic School',
   academicYear: '2026/2027',
-  title: 'SPMB Al-Jairy 2026/2027 — Seleksi Penerimaan Murid Baru',
+  title: 'Sekolah Islam Terpadu berbasis IMAN',
   description:
     'Portal informasi resmi Seleksi Penerimaan Murid Baru (SPMB) Al-Jairy Islamic School. Informasi pilihan jenjang KB, TK A, TK B, MI, jalur penerimaan, alur pendaftaran, kalender, dan rincian biaya.',
   registrationUrl: 'https://forms.gle/KYhyAUDkNbskgfwPA',
